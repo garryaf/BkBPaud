@@ -53,7 +53,7 @@
           <a class="nav-link" href="#beranda">Beranda</a>
           <a class="nav-link" href="#tentang">Tentang</a>
           <a class="nav-link" href="#kegiatan">Kegiatan</a>
-          <a class="nav-link" href="#reels">Reels IG</a>
+          <a class="nav-link" href="#instagram">Instagram</a>
           <a class="nav-link" href="#galeri">Galeri</a>
           <a class="nav-link" href="#kontak">Kontak</a>
         </nav>
@@ -82,7 +82,7 @@
           <li><a href="#beranda">Beranda</a></li>
           <li><a href="#tentang">Tentang</a></li>
           <li><a href="#kegiatan">Kegiatan</a></li>
-          <li><a href="#reels">Reels IG</a></li>
+          <li><a href="#instagram">Instagram</a></li>
           <li><a href="#galeri">Galeri</a></li>
           <li><a href="#kontak">Kontak</a></li>
         </ul>
@@ -285,84 +285,55 @@
         </div>
       </section>
 
-      <!-- 4. KEGIATAN INSTAGRAM REELS (DALAM SATU HALAMAN) -->
-      <section id="reels" class="reels-section" aria-labelledby="judul-reels">
+      <!-- 4. POSTINGAN INSTAGRAM RESMI (EMBED LANGSUNG) -->
+      <section id="instagram" class="instagram-section" aria-labelledby="judul-instagram">
         <div class="container">
-          <div class="reels-header-card">
-            <div class="reels-brand-info">
-              <span class="reels-icon-badge" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                  <rect x="4" y="4" width="20" height="20" rx="6" stroke="#1D2939" stroke-width="2.4" fill="#FEF3C7" />
-                  <path d="M4 10h20M10 4l2.5 6M16.5 4L19 10" stroke="#1D2939" stroke-width="2.2" stroke-linecap="round" />
-                  <polygon points="12,13.5 19,17.5 12,21.5" fill="#B93827" stroke="#1D2939" stroke-width="1.8" stroke-linejoin="round" />
-                </svg>
-              </span>
-              <div>
-                <h2 id="judul-reels" class="section-heading">Kegiatan di Instagram Reels</h2>
-                <p class="section-intro">
-                  Kumpulan video kegiatan dari akun resmi
-                  <strong>@bkbpaud_anggrek06sukapura</strong> ditampilkan dalam satu halaman.
-                </p>
-              </div>
-            </div>
-
-            <div class="reels-header-actions">
-              <a
-                class="btn btn-primary"
-                href="https://www.instagram.com/bkbpaud_anggrek06sukapura/reels/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Buka Semua Reels di Instagram
-              </a>
-            </div>
-          </div>
-
-          <div id="reels-grid" class="reels-grid">
-            <!-- Dirender oleh src/main.js dari INSTAGRAM_REELS + tautan yang ditempel di bawah -->
-          </div>
-
-          <div class="reels-manager-card">
-            <h3>Tampilkan Tautan Reel dari @bkbpaud_anggrek06sukapura</h3>
-            <p class="info-note">
-              Instagram membatasi pengambilan daftar Reels otomatis tanpa token API Meta. Tempel
-              tautan satu per satu dari tab Reels
-              <strong>@bkbpaud_anggrek06sukapura</strong> untuk langsung menampilkannya di halaman
-              ini, atau salin daftarnya ke <code>src/data/schoolContent.js</code> agar tampil
-              permanen untuk semua pengunjung.
+          <div class="instagram-header">
+            <h2 id="judul-instagram" class="section-heading">
+              Postingan Instagram @bkbpaud_anggrek06sukapura
+            </h2>
+            <p class="section-intro">
+              Dokumentasi foto dan video kegiatan terbaru yang diunggah langsung di akun Instagram
+              resmi BKB PAUD Anggrek 06.
             </p>
+          </div>
 
-            <form id="reel-add-form" class="reel-form" novalidate>
-              <div class="reel-field">
-                <label for="reel-url-input">Tautan Instagram Reel</label>
-                <input
-                  id="reel-url-input"
-                  name="reelUrl"
-                  type="url"
-                  inputmode="url"
-                  placeholder="https://www.instagram.com/reel/..."
-                  autocomplete="off"
-                  required
-                />
+          <div class="instagram-embed-card">
+            <div class="instagram-embed-wrap">
+              <iframe
+                src="https://www.instagram.com/bkbpaud_anggrek06sukapura/embed/"
+                title="Feed postingan resmi Instagram BKB PAUD Anggrek 06 Sukapura"
+                width="720"
+                height="680"
+                loading="lazy"
+                scrolling="no"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <div class="instagram-embed-bar">
+              <span class="instagram-handle-note">
+                Sumber resmi: <strong>@bkbpaud_anggrek06sukapura</strong>
+              </span>
+              <div class="instagram-actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://www.instagram.com/bkbpaud_anggrek06sukapura/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Buka Profil Instagram
+                </a>
+                <a
+                  class="btn btn-secondary"
+                  href="https://www.instagram.com/bkbpaud_anggrek06sukapura/reels/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Lihat Tab Reels
+                </a>
               </div>
-              <div class="reel-field reel-field--title">
-                <label for="reel-title-input">Judul singkat (opsional)</label>
-                <input
-                  id="reel-title-input"
-                  name="reelTitle"
-                  type="text"
-                  placeholder="Contoh: Kegiatan senam pagi"
-                  autocomplete="off"
-                />
-              </div>
-              <div class="reel-form-actions">
-                <button type="submit" class="btn btn-secondary">Tampilkan Reel</button>
-                <button type="button" class="btn-compact" id="copy-reels-config-btn">
-                  Salin Kode Daftar
-                </button>
-              </div>
-            </form>
-            <p id="reel-form-feedback" class="reel-feedback" aria-live="polite"></p>
+            </div>
           </div>
         </div>
       </section>
@@ -641,7 +612,7 @@
         <nav class="footer-links" aria-label="Tautan bawah">
           <a href="#tentang">Tentang</a>
           <a href="#kegiatan">Kegiatan</a>
-          <a href="#reels">Reels IG</a>
+          <a href="#instagram">Instagram</a>
           <a href="#galeri">Galeri</a>
           <a href="#kontak">Kontak</a>
           <a href="#beranda">Kembali ke atas</a>

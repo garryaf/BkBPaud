@@ -796,203 +796,64 @@ p {
 }
 
 /* ===========================
-   4B. INSTAGRAM REELS SECTION (#reels)
+   4B. INSTAGRAM PROFILE EMBED (#instagram)
    =========================== */
-.reels-section {
+.instagram-section {
   background-color: var(--bg-cream);
   border-top: 2px solid var(--border-warm);
   padding-block: clamp(44px, 7vw, 84px);
 }
 
-.reels-header-card {
+.instagram-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.instagram-embed-card {
+  max-width: 760px;
+  margin-inline: auto;
   background-color: var(--bg-surface);
-  border: 2px solid var(--border-warm);
+  border: 3px solid var(--border-warm);
   border-radius: var(--radius-card);
-  padding: clamp(18px, 3vw, 28px);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 22px;
   box-shadow: var(--shadow-card);
-}
-
-.reels-brand-info {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  flex: 1 1 320px;
-}
-
-.reels-icon-badge {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background-color: var(--color-gold-soft);
-  border: 2px solid #e6c670;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.reels-header-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.reels-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  margin-bottom: 22px;
-}
-
-.reels-empty-card {
-  background-color: var(--bg-sand);
-  border: 2px dashed var(--border-strong);
-  border-radius: 20px;
-  padding: clamp(20px, 3vw, 28px);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.reels-empty-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-width: 62ch;
-}
-
-.reels-empty-copy h3 {
-  font-size: 1.2rem;
-}
-
-.reel-card {
-  background-color: var(--bg-surface);
-  border: 2px solid var(--border-warm);
-  border-radius: 20px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow-card);
 }
 
-.reel-card-head {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border-warm);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.reel-card-head h3 {
-  font-size: 1.05rem;
-}
-
-.reel-embed-frame {
-  background-color: var(--bg-cream);
+.instagram-embed-wrap {
   width: 100%;
-  aspect-ratio: 9 / 14;
-  min-height: 440px;
+  background-color: #ffffff;
+  min-height: 460px;
 }
 
-.reel-embed-frame iframe {
+.instagram-embed-wrap iframe {
   width: 100%;
-  height: 100%;
+  height: clamp(460px, 78vw, 680px);
   border: 0;
   display: block;
 }
 
-.reel-card-foot {
-  padding: 10px 14px;
-  border-top: 1px solid var(--border-warm);
-}
-
-.reel-card-foot a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 800;
-  color: var(--color-green-dark);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.reels-manager-card {
-  background-color: var(--bg-surface);
-  border: 2px solid var(--border-warm);
-  border-radius: 20px;
-  padding: clamp(18px, 3vw, 24px);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.reels-manager-card h3 {
-  font-size: 1.15rem;
-}
-
-.reels-manager-card code {
-  background-color: var(--bg-sand);
-  padding: 2px 6px;
-  border-radius: 6px;
-  font-size: 0.9em;
-  color: var(--ink-primary);
-}
-
-.reel-form {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  align-items: end;
-}
-
-.reel-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.reel-field label {
-  font-weight: 700;
-  font-size: 0.92rem;
-  color: var(--ink-primary);
-}
-
-.reel-field input {
-  min-height: 46px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  border: 2px solid var(--border-strong);
+.instagram-embed-bar {
   background-color: var(--bg-cream);
-  color: var(--ink-primary);
-  font-family: var(--font-body);
-  font-size: 0.98rem;
-  width: 100%;
+  border-top: 2px solid var(--border-warm);
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.reel-field input:focus {
-  border-color: var(--color-green);
+.instagram-handle-note {
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
 }
 
-.reel-form-actions {
+.instagram-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  align-items: center;
-}
-
-.reel-feedback {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--color-green-dark);
-  min-height: 1.2em;
 }
 
 /* ===========================
@@ -1603,28 +1464,12 @@ p {
   .gallery-card--wide {
     grid-column: span 2;
   }
-
-  .reels-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .reel-form {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  }
-
-  .reel-form-actions {
-    grid-column: span 2;
-  }
 }
 
 @media (min-width: 860px) {
   .guide-body-grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     align-items: center;
-  }
-
-  .reels-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .nav-desktop {

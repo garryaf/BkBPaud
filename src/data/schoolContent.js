@@ -21,6 +21,8 @@ export const SCHOOL_INFO = {
   phoneHref: 'tel:+628128087006',
   whatsappUrl: 'https://wa.me/628128087006',
   instagramHandle: '@bkbpaud_anggrek06sukapura',
+  instagramProfileUrl: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/',
+  instagramEmbedUrl: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/embed/',
   instagramReelsUrl: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/reels/',
   contactItems: [
     {
@@ -41,9 +43,9 @@ export const SCHOOL_INFO = {
     {
       label: 'Instagram Resmi',
       value: '@bkbpaud_anggrek06sukapura',
-      href: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/reels/',
+      href: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/',
       isPlaceholder: false,
-      note: 'Dokumentasi video kegiatan harian tersedia di tab Reels Instagram resmi sekolah.',
+      note: 'Postingan foto dan video kegiatan harian langsung dari akun Instagram resmi sekolah.',
     },
     {
       label: 'Jam Belajar',
@@ -83,12 +85,6 @@ export const PAUD_GUIDE_STEPS = [
     highlight: 'Klik Mulai Jelajahi Halaman untuk melihat profil, galeri, Reels, dan peta lokasi.',
   },
 ];
-
-// Daftar tautan Instagram Reels resmi dari @bkbpaud_anggrek06sukapura.
-// Cara menambahkan agar tampil permanen untuk semua pengunjung:
-// Tambahkan objek { url: 'https://www.instagram.com/reel/KODE_REEL/', title: 'Judul kegiatan singkat' }
-// di dalam array INSTAGRAM_REELS di bawah ini.
-export const INSTAGRAM_REELS = [];
 
 export const ACTIVITIES = [
   {

@@ -1,13 +1,11 @@
 import {
   ACTIVITIES,
   GALLERY_ITEMS,
-  INSTAGRAM_REELS,
   PAUD_GUIDE_STEPS,
   SCHOOL_INFO,
 } from './data/schoolContent.js';
 
 const GUIDE_SEEN_KEY = 'bkbpaud_anggrek06_guide_seen';
-const SAVED_REELS_KEY = 'bkbpaud_anggrek06_custom_reels';
 
 function initMobileMenu() {
   const toggleBtn = document.getElementById('menu-toggle');
@@ -161,210 +159,6 @@ function initActivities() {
   });
 
   applyFilter('semua');
-}
-
-function parseInstagramReelUrl(rawUrl) {
-  try {
-    const trimmed = String(rawUrl || '').trim();
-    const parsed = new URL(trimmed);
-    const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
-    if (host !== 'instagram.com' && host !== 'm.instagram.com') return null;
-
-    const match = parsed.pathname.match(/^\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
-    if (!match) return null;
-
-    const kind = match[1] === 'p' ? 'p' : 'reel';
-    const shortcode = match[2];
-    return {
-      shortcode,
-      canonicalUrl: `https://www.instagram.com/${kind}/${shortcode}/`,
-      embedUrl: `https://www.instagram.com/${kind}/${shortcode}/embed/captioned/`,
-    };
-  } catch {
-    return null;
-  }
-}
-
-function initInstagramReels() {
-  const grid = document.getElementById('reels-grid');
-  const form = document.getElementById('reel-add-form');
-  const urlInput = document.getElementById('reel-url-input');
-  const titleInput = document.getElementById('reel-title-input');
-  const feedbackEl = document.getElementById('reel-form-feedback');
-  const copyConfigBtn = document.getElementById('copy-reels-config-btn');
-
-  if (!grid) return;
-
-  function loadSavedReels() {
-    try {
-      const raw = localStorage.getItem(SAVED_REELS_KEY);
-      if (!raw) return [];
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  }
-
-  function saveCustomReels(list) {
-    try {
-      localStorage.setItem(SAVED_REELS_KEY, JSON.stringify(list));
-    } catch {
-      // Abaikan jika penyimpanan lokal dibatasi browser
-    }
-  }
-
-  let customReels = loadSavedReels();
-
-  function getCombinedReels() {
-    const base = INSTAGRAM_REELS.map((item) => ({ ...item, isCustom: false }));
-    const extras = customReels.map((item) => ({ ...item, isCustom: true }));
-    return [...base, ...extras];
-  }
-
-  function renderReels() {
-    const allReels = getCombinedReels();
-    grid.innerHTML = '';
-
-    if (allReels.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'reels-empty-card';
-      empty.innerHTML = `
-        <div class="reels-empty-copy">
-          <h3>Belum ada tautan Reel yang disematkan di halaman ini</h3>
-          <p>
-            Anda dapat langsung menonton seluruh video kegiatan terbaru di tab Reels resmi
-            <strong>${SCHOOL_INFO.instagramHandle}</strong>, atau tempel tautan Reel dari akun
-            tersebut pada kolom di bawah ini agar langsung tampil dalam satu halaman.
-          </p>
-        </div>
-        <a
-          class="btn btn-secondary"
-          href="${SCHOOL_INFO.instagramReelsUrl}"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Lihat Tab Reels ${SCHOOL_INFO.instagramHandle}
-        </a>
-      `;
-      grid.appendChild(empty);
-      return;
-    }
-
-    allReels.forEach((entry) => {
-      const parsed = parseInstagramReelUrl(entry.url);
-      if (!parsed) return;
-
-      const card = document.createElement('article');
-      card.className = 'reel-card';
-
-      const headingTitle = entry.title ? entry.title : `Reel ${SCHOOL_INFO.instagramHandle}`;
-
-      const head = document.createElement('div');
-      head.className = 'reel-card-head';
-
-      const titleEl = document.createElement('h3');
-      titleEl.textContent = headingTitle;
-      head.appendChild(titleEl);
-
-      if (entry.isCustom) {
-        const removeBtn = document.createElement('button');
-        removeBtn.type = 'button';
-        removeBtn.className = 'btn-compact';
-        removeBtn.textContent = 'Hapus';
-        removeBtn.setAttribute('aria-label', `Hapus Reel ${headingTitle}`);
-        removeBtn.addEventListener('click', () => {
-          customReels = customReels.filter((r) => r.url !== entry.url);
-          saveCustomReels(customReels);
-          renderReels();
-          if (feedbackEl) {
-            feedbackEl.textContent = 'Tautan Reel dihapus dari pratinjau halaman.';
-          }
-        });
-        head.appendChild(removeBtn);
-      }
-
-      const embedWrap = document.createElement('div');
-      embedWrap.className = 'reel-embed-frame';
-
-      const iframe = document.createElement('iframe');
-      iframe.src = parsed.embedUrl;
-      iframe.title = `${headingTitle} dari Instagram ${SCHOOL_INFO.instagramHandle}`;
-      iframe.width = '360';
-      iframe.height = '580';
-      iframe.loading = 'lazy';
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      embedWrap.appendChild(iframe);
-
-      const foot = document.createElement('div');
-      foot.className = 'reel-card-foot';
-      foot.innerHTML = `
-        <a href="${parsed.canonicalUrl}" target="_blank" rel="noopener noreferrer">
-          Buka Video Asli di Instagram
-        </a>
-      `;
-
-      card.appendChild(head);
-      card.appendChild(embedWrap);
-      card.appendChild(foot);
-      grid.appendChild(card);
-    });
-  }
-
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const rawUrl = urlInput?.value.trim() || '';
-    const rawTitle = titleInput?.value.trim() || '';
-    const parsed = parseInstagramReelUrl(rawUrl);
-
-    if (!parsed) {
-      if (feedbackEl) {
-        feedbackEl.textContent =
-          'Format tautan belum sesuai. Gunakan tautan seperti https://www.instagram.com/reel/KODE_VIDEO/';
-      }
-      urlInput?.focus();
-      return;
-    }
-
-    const exists = getCombinedReels().some((item) => {
-      const p = parseInstagramReelUrl(item.url);
-      return p && p.shortcode === parsed.shortcode;
-    });
-
-    if (exists) {
-      if (feedbackEl) {
-        feedbackEl.textContent = 'Reel tersebut sudah tampil di halaman ini.';
-      }
-      return;
-    }
-
-    customReels.push({
-      url: parsed.canonicalUrl,
-      title: rawTitle || `Kegiatan ${SCHOOL_INFO.name}`,
-    });
-    saveCustomReels(customReels);
-    renderReels();
-
-    if (urlInput) urlInput.value = '';
-    if (titleInput) titleInput.value = '';
-    if (feedbackEl) {
-      feedbackEl.textContent = 'Reel berhasil ditambahkan dan ditampilkan di halaman ini.';
-    }
-  });
-
-  copyConfigBtn?.addEventListener('click', async () => {
-    const combined = getCombinedReels().map(({ url, title }) => ({ url, title }));
-    const snippet = `export const INSTAGRAM_REELS = ${JSON.stringify(combined, null, 2)};`;
-    const copied = await copyTextToClipboard(snippet);
-    if (feedbackEl) {
-      feedbackEl.textContent = copied
-        ? 'Kode daftar INSTAGRAM_REELS berhasil disalin. Tempel di src/data/schoolContent.js agar tampil untuk semua pengunjung.'
-        : 'Tidak dapat menyalin otomatis. Salin tautan secara manual ke src/data/schoolContent.js.';
-    }
-  });
-
-  renderReels();
 }
 
 function initGallery() {
@@ -797,7 +591,6 @@ function initPaudGuidePopup() {
 
 initMobileMenu();
 initActivities();
-initInstagramReels();
 initGallery();
 initContactAndAnimatedMap();
 initPaudGuidePopup();
