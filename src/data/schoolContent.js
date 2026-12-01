@@ -7,25 +7,43 @@ import imgBelajarKelas from '../../assets/images/kegiatanpaudanggrek.jpeg';
 export const SCHOOL_INFO = {
   name: 'BKB PAUD Anggrek 06',
   shortLocation: 'Sukapura, Cilincing, Jakarta Utara, DKI Jakarta',
-  // Placeholder jujur: silakan ganti nilai di bawah ini dengan data resmi pihak sekolah.
-  contactPlaceholders: [
-    {
-      label: 'Wilayah Lokasi',
-      value: 'Sukapura, Cilincing, Jakarta Utara, DKI Jakarta',
-      isPlaceholder: false,
-      note: 'Alamat lengkap jalan dan RT/RW dapat ditambahkan di sini oleh pihak sekolah.',
-    },
+  fullAddress:
+    'Jl. Camar 2 Blok C3 No.10, RT.10/RW.6, Sukapura, Kec. Cilincing, Jkt Utara, Daerah Khusus Ibukota Jakarta 14140',
+  coordinates: {
+    lat: -6.152456795650043,
+    lng: 106.92163917256525,
+    label: '-6.152456795650043, 106.92163917256525',
+  },
+  mapsUrl: 'https://maps.app.goo.gl/3ZuGRHCyC3PueUfP7',
+  mapsEmbedUrl:
+    'https://maps.google.com/maps?q=-6.152456795650043,106.92163917256525&z=17&output=embed',
+  phoneDisplay: '0812-8087-006',
+  phoneHref: 'tel:+628128087006',
+  whatsappUrl: 'https://wa.me/628128087006',
+  instagramHandle: '@bkbpaud_anggrek06sukapura',
+  instagramReelsUrl: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/reels/',
+  contactItems: [
     {
       label: 'Alamat Lengkap',
-      value: '[Belum diisi pihak sekolah]',
-      isPlaceholder: true,
-      note: 'Contoh: Nama jalan, nomor rumah/gedung, RT/RW, dan patokan terdekat.',
+      value:
+        'Jl. Camar 2 Blok C3 No.10, RT.10/RW.6, Sukapura, Kec. Cilincing, Jkt Utara, Daerah Khusus Ibukota Jakarta 14140',
+      isPlaceholder: false,
+      note: 'Koordinat peta: -6.152456795650043, 106.92163917256525',
     },
     {
-      label: 'Nomor Telepon / WhatsApp',
-      value: '[Belum diisi pihak sekolah]',
-      isPlaceholder: true,
-      note: 'Isi nomor kontak resmi pengurus atau guru yang dapat dihubungi orang tua.',
+      label: 'Contact Person / WhatsApp',
+      value: '0812-8087-006',
+      href: 'https://wa.me/628128087006',
+      telHref: 'tel:+628128087006',
+      isPlaceholder: false,
+      note: 'Hubungi via WhatsApp atau telepon untuk pertanyaan seputar kegiatan dan pendaftaran.',
+    },
+    {
+      label: 'Instagram Resmi',
+      value: '@bkbpaud_anggrek06sukapura',
+      href: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/reels/',
+      isPlaceholder: false,
+      note: 'Dokumentasi video kegiatan harian tersedia di tab Reels Instagram resmi sekolah.',
     },
     {
       label: 'Jam Belajar',
@@ -41,6 +59,36 @@ export const SCHOOL_INFO = {
     },
   ],
 };
+
+export const PAUD_GUIDE_STEPS = [
+  {
+    stepTitle: 'Apa Itu BKB PAUD Anggrek 06?',
+    toyTarget: 'buddy',
+    body:
+      'BKB PAUD (Bina Keluarga Balita Pendidikan Anak Usia Dini) adalah ruang belajar ramah anak sebelum masuk sekolah dasar. Di BKB PAUD Anggrek 06, anak belajar mengenal diri, teman, dan lingkungan dengan cara yang hangat dan ceria.',
+    highlight: 'Berlokasi di Jl. Camar 2 Blok C3 No.10, Sukapura, Cilincing, Jakarta Utara.',
+  },
+  {
+    stepTitle: 'Bermain Sambil Belajar Setiap Hari',
+    toyTarget: 'blocks',
+    body:
+      'Anak usia dini belajar paling baik lewat permainan. Menyusun balok kayu, menggambar, bernyanyi, bercerita, dan melompati simpai di halaman membantu melatih motorik, bahasa, serta rasa percaya diri.',
+    highlight: 'Sentuh balok atau tombol Goyangkan Mainan untuk melihat interaksi mainan 3D.',
+  },
+  {
+    stepTitle: 'Didampingi Pendidik dan Orang Tua',
+    toyTarget: 'all',
+    body:
+      'Orang tua dan guru saling berkomunikasi agar kebiasaan baik di sekolah juga terus tumbuh di rumah. Anda dapat melihat dokumentasi foto, Reels Instagram, peta lokasi, atau menghubungi kontak 0812-8087-006.',
+    highlight: 'Klik Mulai Jelajahi Halaman untuk melihat profil, galeri, Reels, dan peta lokasi.',
+  },
+];
+
+// Daftar tautan Instagram Reels resmi dari @bkbpaud_anggrek06sukapura.
+// Cara menambahkan agar tampil permanen untuk semua pengunjung:
+// Tambahkan objek { url: 'https://www.instagram.com/reel/KODE_REEL/', title: 'Judul kegiatan singkat' }
+// di dalam array INSTAGRAM_REELS di bawah ini.
+export const INSTAGRAM_REELS = [];
 
 export const ACTIVITIES = [
   {

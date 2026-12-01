@@ -351,6 +351,16 @@ p {
   color: var(--color-green-dark);
 }
 
+.btn-green {
+  background-color: var(--color-green);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--color-green-dark);
+}
+
+.btn-green:hover {
+  background-color: var(--color-green-dark);
+}
+
 .btn-compact {
   min-height: 44px;
   padding: 8px 14px;
@@ -434,7 +444,40 @@ p {
   margin-top: 6px;
 }
 
-/* Three.js Toy Stage */
+/* Hero Featured Real Photo Card */
+.hero-photo-card {
+  margin: 0;
+  background-color: var(--bg-surface);
+  border: 3px solid var(--border-warm);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-stage);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-photo-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.hero-photo-bar {
+  padding: 12px 16px;
+  border-top: 2px solid var(--border-warm);
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+/* Three.js Toy Stage (inside 3D Welcome Popup) */
 .toy-stage-card {
   background: linear-gradient(180deg, #eaf6ff 0%, #fff7e3 78%, #f8ebd0 100%);
   border: 3px solid var(--border-warm);
@@ -753,6 +796,206 @@ p {
 }
 
 /* ===========================
+   4B. INSTAGRAM REELS SECTION (#reels)
+   =========================== */
+.reels-section {
+  background-color: var(--bg-cream);
+  border-top: 2px solid var(--border-warm);
+  padding-block: clamp(44px, 7vw, 84px);
+}
+
+.reels-header-card {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-warm);
+  border-radius: var(--radius-card);
+  padding: clamp(18px, 3vw, 28px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.reels-brand-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1 1 320px;
+}
+
+.reels-icon-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background-color: var(--color-gold-soft);
+  border: 2px solid #e6c670;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.reels-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.reels-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.reels-empty-card {
+  background-color: var(--bg-sand);
+  border: 2px dashed var(--border-strong);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 28px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.reels-empty-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 62ch;
+}
+
+.reels-empty-copy h3 {
+  font-size: 1.2rem;
+}
+
+.reel-card {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-warm);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+}
+
+.reel-card-head {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-warm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reel-card-head h3 {
+  font-size: 1.05rem;
+}
+
+.reel-embed-frame {
+  background-color: var(--bg-cream);
+  width: 100%;
+  aspect-ratio: 9 / 14;
+  min-height: 440px;
+}
+
+.reel-embed-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.reel-card-foot {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border-warm);
+}
+
+.reel-card-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
+  color: var(--color-green-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reels-manager-card {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-warm);
+  border-radius: 20px;
+  padding: clamp(18px, 3vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reels-manager-card h3 {
+  font-size: 1.15rem;
+}
+
+.reels-manager-card code {
+  background-color: var(--bg-sand);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.9em;
+  color: var(--ink-primary);
+}
+
+.reel-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.reel-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reel-field label {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+}
+
+.reel-field input {
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--border-strong);
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  width: 100%;
+}
+
+.reel-field input:focus {
+  border-color: var(--color-green);
+}
+
+.reel-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.reel-feedback {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-green-dark);
+  min-height: 1.2em;
+}
+
+/* ===========================
    5. GALLERY SECTION (#galeri)
    =========================== */
 .gallery-section {
@@ -955,6 +1198,252 @@ p {
   color: var(--color-green-dark);
 }
 
+.map-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.map-coords {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-green-dark);
+  margin-top: 2px;
+}
+
+.map-mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.animated-map-stage {
+  border: 2px solid var(--border-warm);
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: #e9f6ee;
+}
+
+.animated-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.animated-map-bar {
+  background-color: var(--bg-cream);
+  border-top: 2px solid var(--border-warm);
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.map-address-short {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  flex: 1 1 200px;
+}
+
+.map-embed-wrap {
+  border: 2px solid var(--border-warm);
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: var(--bg-cream);
+  aspect-ratio: 16 / 10;
+}
+
+.map-embed-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@keyframes map-route-flow {
+  from {
+    stroke-dashoffset: 40;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes map-pin-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes map-ring-expand {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+.map-route-path {
+  animation: map-route-flow 2.4s linear infinite;
+}
+
+.map-pin-bob {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: map-pin-float 2.2s ease-in-out infinite;
+}
+
+.map-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-ring-expand 2.6s ease-out infinite;
+}
+
+.map-pulse-ring--2 {
+  animation-delay: 1.3s;
+}
+
+.animated-map-stage.is-paused .map-route-path,
+.animated-map-stage.is-paused .map-pin-bob,
+.animated-map-stage.is-paused .map-pulse-ring {
+  animation-play-state: paused;
+}
+
+.info-link-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
+  color: var(--color-green-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.info-link--wa {
+  padding: 6px 12px;
+  border-radius: 10px;
+  background-color: var(--color-green-soft);
+  text-decoration: none;
+}
+
+.info-link--wa:hover {
+  background-color: var(--color-green);
+  color: #ffffff;
+}
+
+/* ===========================
+   3D WELCOME POPUP GUIDE
+   =========================== */
+.guide-dialog {
+  width: min(94vw, 920px);
+  max-height: 92dvh;
+  padding: 0;
+  border: 3px solid var(--border-warm);
+  border-radius: var(--radius-card);
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+  box-shadow: 0 24px 64px rgba(29, 41, 57, 0.3);
+  overflow: auto;
+}
+
+.guide-dialog::backdrop {
+  background-color: rgba(29, 41, 57, 0.68);
+}
+
+.guide-dialog-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-topbar {
+  padding: 14px 18px;
+  background-color: var(--bg-surface);
+  border-bottom: 2px solid var(--border-warm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.guide-topbar-title {
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+}
+
+.guide-step-counter {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-green-dark);
+}
+
+.guide-body-grid {
+  padding: clamp(16px, 2.5vw, 24px);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.guide-story-panel {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-warm);
+  border-radius: 20px;
+  padding: clamp(18px, 2.5vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.guide-story-title {
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+}
+
+.guide-story-body {
+  font-size: 1rem;
+  color: var(--ink-secondary);
+}
+
+.guide-story-highlight {
+  background-color: var(--color-green-soft);
+  color: var(--color-green-dark);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.guide-step-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guide-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+
 .location-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1114,9 +1603,30 @@ p {
   .gallery-card--wide {
     grid-column: span 2;
   }
+
+  .reels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reel-form {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .reel-form-actions {
+    grid-column: span 2;
+  }
 }
 
 @media (min-width: 860px) {
+  .guide-body-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+  }
+
+  .reels-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .nav-desktop {
     display: flex;
   }

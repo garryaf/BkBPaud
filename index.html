@@ -11,7 +11,7 @@
     />
     <meta
       name="description"
-      content="Halaman informasi resmi BKB PAUD Anggrek 06 di Sukapura, Cilincing, Jakarta Utara, DKI Jakarta. Tempat bermain dan belajar yang hangat untuk anak usia dini."
+      content="Halaman informasi BKB PAUD Anggrek 06 di Jl. Camar 2 Blok C3 No.10, RT.10/RW.6, Sukapura, Cilincing, Jakarta Utara, DKI Jakarta. Tempat bermain dan belajar hangat untuk anak usia dini."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,6 +53,7 @@
           <a class="nav-link" href="#beranda">Beranda</a>
           <a class="nav-link" href="#tentang">Tentang</a>
           <a class="nav-link" href="#kegiatan">Kegiatan</a>
+          <a class="nav-link" href="#reels">Reels IG</a>
           <a class="nav-link" href="#galeri">Galeri</a>
           <a class="nav-link" href="#kontak">Kontak</a>
         </nav>
@@ -81,6 +82,7 @@
           <li><a href="#beranda">Beranda</a></li>
           <li><a href="#tentang">Tentang</a></li>
           <li><a href="#kegiatan">Kegiatan</a></li>
+          <li><a href="#reels">Reels IG</a></li>
           <li><a href="#galeri">Galeri</a></li>
           <li><a href="#kontak">Kontak</a></li>
         </ul>
@@ -104,7 +106,7 @@
                 />
                 <circle cx="12" cy="10" r="2.4" fill="#1B6B49" />
               </svg>
-              <span>Sukapura, Cilincing, Jakarta Utara, DKI Jakarta</span>
+              <span>Jl. Camar 2 Blok C3 No.10, RT.10/RW.6, Sukapura, Cilincing, Jakarta Utara</span>
             </p>
 
             <p class="hero-lead">
@@ -114,135 +116,22 @@
             </p>
 
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#tentang">Kenali Sekolah Kami</a>
+              <button type="button" class="btn btn-primary" id="open-guide-btn">
+                Buka Pemandu 3D PAUD
+              </button>
               <a class="btn btn-secondary" href="#kegiatan">Lihat Kegiatan</a>
+              <a
+                class="btn btn-green"
+                href="https://wa.me/628128087006"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp 0812-8087-006
+              </a>
             </div>
           </div>
 
-          <div class="toy-stage-card" aria-label="Ilustrasi 3D dunia mainan edukatif BKB PAUD Anggrek 06">
-            <div class="toy-canvas-wrap" id="toy-canvas-wrap">
-              <canvas
-                id="toy-canvas"
-                class="toy-canvas"
-                role="img"
-                aria-label="Adegan 3D mainan edukatif berisi balok kayu warna-warni, bunga anggrek, pelangi lembut, awan, bintang emas, dan teman mainan kayu yang melambaikan tangan"
-                hidden
-              ></canvas>
-
-              <!-- Fallback statis yang tampil otomatis bila WebGL/JS tidak tersedia -->
-              <div class="toy-fallback" id="toy-fallback">
-                <svg
-                  viewBox="0 0 400 300"
-                  width="400"
-                  height="300"
-                  role="img"
-                  aria-label="Ilustrasi balok kayu warna-warni, pelangi, awan, bintang, dan bunga anggrek"
-                >
-                  <rect width="400" height="300" rx="16" fill="#EAF6FF" />
-                  <path
-                    d="M70 220 A130 130 0 0 1 330 220"
-                    fill="none"
-                    stroke="#D9533F"
-                    stroke-width="14"
-                    stroke-linecap="round"
-                  />
-                  <path
-                    d="M88 220 A112 112 0 0 1 312 220"
-                    fill="none"
-                    stroke="#F4BE2A"
-                    stroke-width="14"
-                    stroke-linecap="round"
-                  />
-                  <path
-                    d="M106 220 A94 94 0 0 1 294 220"
-                    fill="none"
-                    stroke="#2F8F63"
-                    stroke-width="14"
-                    stroke-linecap="round"
-                  />
-                  <g fill="#FFFFFF">
-                    <circle cx="88" cy="74" r="22" />
-                    <circle cx="110" cy="70" r="26" />
-                    <circle cx="132" cy="78" r="20" />
-                    <circle cx="292" cy="86" r="18" />
-                    <circle cx="312" cy="82" r="22" />
-                    <circle cx="330" cy="88" r="16" />
-                  </g>
-                  <ellipse cx="200" cy="242" rx="146" ry="30" fill="#66B889" />
-                  <rect
-                    x="108"
-                    y="174"
-                    width="58"
-                    height="58"
-                    rx="12"
-                    fill="#1F8A5B"
-                    stroke="#1D2939"
-                    stroke-width="3"
-                  />
-                  <rect
-                    x="172"
-                    y="178"
-                    width="54"
-                    height="54"
-                    rx="12"
-                    fill="#D9533F"
-                    stroke="#1D2939"
-                    stroke-width="3"
-                  />
-                  <rect
-                    x="140"
-                    y="124"
-                    width="52"
-                    height="52"
-                    rx="12"
-                    fill="#F4BE2A"
-                    stroke="#1D2939"
-                    stroke-width="3"
-                  />
-                  <polygon
-                    points="166,86 196,124 136,124"
-                    fill="#EBCAA0"
-                    stroke="#1D2939"
-                    stroke-width="3"
-                    stroke-linejoin="round"
-                  />
-                  <g transform="translate(274, 152)">
-                    <rect x="-4" y="24" width="8" height="58" rx="4" fill="#1F8A5B" />
-                    <circle cx="0" cy="6" r="14" fill="#F3A6C8" stroke="#1D2939" stroke-width="2.5" />
-                    <circle cx="-14" cy="20" r="14" fill="#F3A6C8" stroke="#1D2939" stroke-width="2.5" />
-                    <circle cx="14" cy="20" r="14" fill="#F3A6C8" stroke="#1D2939" stroke-width="2.5" />
-                    <circle cx="0" cy="20" r="9" fill="#F4BE2A" stroke="#1D2939" stroke-width="2.5" />
-                  </g>
-                </svg>
-              </div>
-            </div>
-
-            <div class="toy-stage-bar">
-              <p class="toy-hint" id="toy-status" aria-live="polite">
-                Arahkan atau sentuh balok dan bunga anggrek di atas untuk bermain.
-              </p>
-              <div class="toy-controls">
-                <button type="button" class="btn-compact" id="toy-nudge-btn">
-                  Goyangkan Mainan
-                </button>
-                <button
-                  type="button"
-                  class="btn-compact"
-                  id="toy-pause-btn"
-                  aria-pressed="false"
-                >
-                  Jeda Animasi
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. TENTANG SEKOLAH -->
-      <section id="tentang" class="about-section" aria-labelledby="judul-tentang">
-        <div class="container about-grid">
-          <figure class="about-photo-frame">
+          <figure class="hero-photo-card">
             <img
               src="./assets/images/WhatsApp%20Image%202026-12-01%20at%2020.28.42.jpeg"
               alt="Murid-murid BKB PAUD Anggrek 06 berseragam batik biru kuning berfoto bersama para guru di halaman bermain berpagar hijau yang rindang"
@@ -251,18 +140,40 @@
               fetchpriority="high"
               decoding="async"
             />
+            <figcaption class="hero-photo-bar">
+              <span>Kebersamaan murid dan pendidik di halaman bermain BKB PAUD Anggrek 06.</span>
+              <button type="button" class="btn-compact" id="open-guide-inline-btn">
+                Apa Itu PAUD? (3D)
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 2. TENTANG SEKOLAH -->
+      <section id="tentang" class="about-section" aria-labelledby="judul-tentang">
+        <div class="container about-grid">
+          <figure class="about-photo-frame">
+            <img
+              src="./assets/images/bkbpaudibuibu.jpeg"
+              alt="Para ibu guru dan orang tua wali murid BKB PAUD Anggrek 06 berkumpul dan berfoto bersama dengan hangat di area pendopo beratap sekolah"
+              width="1280"
+              height="960"
+              loading="lazy"
+              decoding="async"
+            />
             <figcaption>
-              Suasana kebersamaan murid dan pendidik di halaman bermain BKB PAUD Anggrek 06.
+              Suasana kebersamaan para pendidik dan orang tua wali murid BKB PAUD Anggrek 06.
             </figcaption>
           </figure>
 
           <div class="about-copy">
             <h2 id="judul-tentang" class="section-heading">Tentang BKB PAUD Anggrek 06</h2>
             <p class="section-intro">
-              BKB PAUD Anggrek 06 adalah layanan pendidikan anak usia dini yang berlokasi di wilayah
-              Sukapura, Cilincing, Jakarta Utara, DKI Jakarta. Sekolah ini menjadi tempat bagi anak
-              untuk belajar bersosialisasi, bergerak aktif, dan mengenal dunia sekitar dengan cara
-              yang menyenangkan.
+              BKB PAUD Anggrek 06 adalah layanan pendidikan anak usia dini yang berlokasi di
+              Jl. Camar 2 Blok C3 No.10, RT.10/RW.6, Sukapura, Cilincing, Jakarta Utara, DKI
+              Jakarta. Sekolah ini menjadi tempat bagi anak untuk belajar bersosialisasi, bergerak
+              aktif, dan mengenal dunia sekitar dengan cara yang menyenangkan.
             </p>
             <p>
               Paragraf profil ini ditulis secara netral dan mudah disesuaikan. Pihak sekolah dapat
@@ -363,7 +274,6 @@
 
           <p class="sr-only" id="activities-live" aria-live="polite"></p>
           <div id="activities-container" class="activities-layout">
-            <!-- Dirender dinamis oleh src/main.js dari src/data/schoolContent.js -->
             <noscript>
               <p>
                 Aktifkan JavaScript untuk menyaring daftar contoh kegiatan: Bermain Sambil Belajar,
@@ -375,11 +285,93 @@
         </div>
       </section>
 
-      <!-- 4. GALERI -->
+      <!-- 4. KEGIATAN INSTAGRAM REELS (DALAM SATU HALAMAN) -->
+      <section id="reels" class="reels-section" aria-labelledby="judul-reels">
+        <div class="container">
+          <div class="reels-header-card">
+            <div class="reels-brand-info">
+              <span class="reels-icon-badge" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <rect x="4" y="4" width="20" height="20" rx="6" stroke="#1D2939" stroke-width="2.4" fill="#FEF3C7" />
+                  <path d="M4 10h20M10 4l2.5 6M16.5 4L19 10" stroke="#1D2939" stroke-width="2.2" stroke-linecap="round" />
+                  <polygon points="12,13.5 19,17.5 12,21.5" fill="#B93827" stroke="#1D2939" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div>
+                <h2 id="judul-reels" class="section-heading">Kegiatan di Instagram Reels</h2>
+                <p class="section-intro">
+                  Kumpulan video kegiatan dari akun resmi
+                  <strong>@bkbpaud_anggrek06sukapura</strong> ditampilkan dalam satu halaman.
+                </p>
+              </div>
+            </div>
+
+            <div class="reels-header-actions">
+              <a
+                class="btn btn-primary"
+                href="https://www.instagram.com/bkbpaud_anggrek06sukapura/reels/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Semua Reels di Instagram
+              </a>
+            </div>
+          </div>
+
+          <div id="reels-grid" class="reels-grid">
+            <!-- Dirender oleh src/main.js dari INSTAGRAM_REELS + tautan yang ditempel di bawah -->
+          </div>
+
+          <div class="reels-manager-card">
+            <h3>Tampilkan Tautan Reel dari @bkbpaud_anggrek06sukapura</h3>
+            <p class="info-note">
+              Instagram membatasi pengambilan daftar Reels otomatis tanpa token API Meta. Tempel
+              tautan satu per satu dari tab Reels
+              <strong>@bkbpaud_anggrek06sukapura</strong> untuk langsung menampilkannya di halaman
+              ini, atau salin daftarnya ke <code>src/data/schoolContent.js</code> agar tampil
+              permanen untuk semua pengunjung.
+            </p>
+
+            <form id="reel-add-form" class="reel-form" novalidate>
+              <div class="reel-field">
+                <label for="reel-url-input">Tautan Instagram Reel</label>
+                <input
+                  id="reel-url-input"
+                  name="reelUrl"
+                  type="url"
+                  inputmode="url"
+                  placeholder="https://www.instagram.com/reel/..."
+                  autocomplete="off"
+                  required
+                />
+              </div>
+              <div class="reel-field reel-field--title">
+                <label for="reel-title-input">Judul singkat (opsional)</label>
+                <input
+                  id="reel-title-input"
+                  name="reelTitle"
+                  type="text"
+                  placeholder="Contoh: Kegiatan senam pagi"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="reel-form-actions">
+                <button type="submit" class="btn btn-secondary">Tampilkan Reel</button>
+                <button type="button" class="btn-compact" id="copy-reels-config-btn">
+                  Salin Kode Daftar
+                </button>
+              </div>
+            </form>
+            <p id="reel-form-feedback" class="reel-feedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. GALERI -->
       <section id="galeri" class="gallery-section" aria-labelledby="judul-galeri">
         <div class="container">
           <div class="gallery-header">
-            <h2 id="judul-galeri" class="section-heading">Galeri Kegiatan</h2>
+            <h2 id="judul-galeri" class="section-heading">Galeri Foto Kegiatan</h2>
             <p class="section-intro">
               Dokumentasi nyata suasana belajar, bermain, dan kebersamaan di BKB PAUD Anggrek 06.
               Ketuk atau klik foto untuk melihat ukuran lebih besar.
@@ -387,7 +379,6 @@
           </div>
 
           <div id="gallery-grid" class="gallery-grid">
-            <!-- Dirender dinamis oleh src/main.js dari 5 foto asli di assets/images/ -->
             <noscript>
               <p>Aktifkan JavaScript untuk membuka penampil galeri foto penuh.</p>
             </noscript>
@@ -395,45 +386,228 @@
         </div>
       </section>
 
-      <!-- 5. INFORMASI LOKASI DAN KONTAK -->
+      <!-- 6. INFORMASI LOKASI DAN KONTAK -->
       <section id="kontak" class="contact-section" aria-labelledby="judul-kontak">
         <div class="container">
           <h2 id="judul-kontak" class="section-heading">Lokasi dan Informasi Kontak</h2>
           <p class="section-intro">
-            Informasi wilayah sekolah sudah tercantum di bawah ini. Bagian yang bertanda placeholder
-            dapat segera dilengkapi oleh pengurus BKB PAUD Anggrek 06.
+            Alamat lengkap, koordinat peta, nomor kontak, dan WhatsApp BKB PAUD Anggrek 06 sudah
+            tersedia di bawah ini. Jam belajar dan biaya dapat dilengkapi langsung oleh pihak
+            sekolah.
           </p>
 
           <div class="contact-grid">
             <div class="location-panel">
-              <h3>Wilayah Sekolah</h3>
-              <p>
-                <strong>BKB PAUD Anggrek 06</strong><br />
-                Sukapura, Cilincing, Jakarta Utara, DKI Jakarta
-              </p>
+              <div class="map-panel-head">
+                <div>
+                  <h3>Peta Lokasi Sekolah</h3>
+                  <p class="map-coords">Koordinat: -6.152456795650043, 106.92163917256525</p>
+                </div>
 
-              <div class="map-placeholder-box">
-                <svg width="72" height="54" viewBox="0 0 96 72" fill="none" aria-hidden="true">
-                  <rect x="4" y="8" width="88" height="56" rx="12" fill="#FFFFFF" stroke="#1B6B49" stroke-width="2.5" />
-                  <path d="M12 46 Q34 26 52 40 T84 26" stroke="#F2B705" stroke-width="5" stroke-linecap="round" />
+                <div class="map-mode-switch" role="group" aria-label="Pilih tampilan peta">
+                  <button
+                    type="button"
+                    class="btn-compact"
+                    id="map-mode-animated"
+                    aria-pressed="true"
+                  >
+                    Peta Animasi
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-compact"
+                    id="map-mode-embed"
+                    aria-pressed="false"
+                  >
+                    Google Maps
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mode 1: Peta Ilustrasi Beranimasi Ramah PAUD -->
+              <div class="animated-map-stage" id="animated-map-panel">
+                <svg
+                  class="animated-map-svg"
+                  viewBox="0 0 560 340"
+                  width="560"
+                  height="340"
+                  role="img"
+                  aria-label="Peta animasi lokasi BKB PAUD Anggrek 06 di Jl. Camar 2 Blok C3 No.10, RT.10/RW.6, Sukapura, Cilincing, Jakarta Utara"
+                >
+                  <!-- Latar taman & blok perumahan Sukapura -->
+                  <rect width="560" height="340" rx="18" fill="#E9F6EE" />
+                  <rect x="26" y="24" width="150" height="92" rx="14" fill="#FFF7E3" stroke="#DFCFAF" stroke-width="2" />
+                  <rect x="384" y="26" width="148" height="86" rx="14" fill="#FFF7E3" stroke="#DFCFAF" stroke-width="2" />
+                  <rect x="28" y="218" width="160" height="96" rx="14" fill="#FFF7E3" stroke="#DFCFAF" stroke-width="2" />
+                  <rect x="366" y="214" width="166" height="100" rx="14" fill="#FFF7E3" stroke="#DFCFAF" stroke-width="2" />
+
+                  <!-- Jalan utama dan Jl. Camar 2 -->
                   <path
-                    d="M48 44s-9-7.8-9-15.2a9 9 0 1 1 18 0C57 36.2 48 44 48 44Z"
-                    fill="#B93827"
-                    stroke="#1D2939"
-                    stroke-width="2"
+                    d="M 0 166 L 560 166"
+                    stroke="#FFFFFF"
+                    stroke-width="34"
+                    stroke-linecap="round"
                   />
-                  <circle cx="48" cy="28.8" r="3" fill="#FFFFFF" />
+                  <path
+                    d="M 278 0 L 278 340"
+                    stroke="#FFFFFF"
+                    stroke-width="30"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M 0 166 L 560 166"
+                    stroke="#E2D4BA"
+                    stroke-width="34"
+                    stroke-opacity="0.22"
+                  />
+
+                  <!-- Jalur rute animasi menuju PAUD -->
+                  <path
+                    class="map-route-path"
+                    d="M 48 166 L 278 166 L 278 134"
+                    fill="none"
+                    stroke="#1B6B49"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-dasharray="10 10"
+                  />
+
+                  <!-- Pohon kecil taman -->
+                  <g fill="#53A978" stroke="#1B6B49" stroke-width="2">
+                    <circle cx="72" cy="258" r="16" />
+                    <circle cx="96" cy="264" r="13" />
+                    <circle cx="486" cy="68" r="15" />
+                    <circle cx="508" cy="76" r="12" />
+                  </g>
+
+                  <!-- Rumah mini BKB PAUD Anggrek 06 -->
+                  <g transform="translate(302, 86)">
+                    <rect x="6" y="26" width="54" height="36" rx="6" fill="#FFFFFF" stroke="#1D2939" stroke-width="2.4" />
+                    <polygon points="0,28 33,4 66,28" fill="#F2B705" stroke="#1D2939" stroke-width="2.4" stroke-linejoin="round" />
+                    <rect x="25" y="40" width="16" height="22" rx="4" fill="#B93827" />
+                    <circle cx="16" cy="40" r="4" fill="#E7F5EE" stroke="#1B6B49" stroke-width="1.8" />
+                    <circle cx="50" cy="40" r="4" fill="#E7F5EE" stroke="#1B6B49" stroke-width="1.8" />
+                  </g>
+
+                  <!-- Label jalan -->
+                  <rect x="64" y="152" width="142" height="28" rx="8" fill="#1D2939" />
+                  <text
+                    x="135"
+                    y="170"
+                    text-anchor="middle"
+                    fill="#FFFFFF"
+                    font-family="Nunito, sans-serif"
+                    font-size="12"
+                    font-weight="800"
+                  >
+                    Jl. Camar 2 Blok C3
+                  </text>
+
+                  <rect x="366" y="232" width="144" height="58" rx="10" fill="#FFFFFF" stroke="#1B6B49" stroke-width="2" />
+                  <text
+                    x="438"
+                    y="254"
+                    text-anchor="middle"
+                    fill="#1D2939"
+                    font-family="Fredoka, sans-serif"
+                    font-size="13"
+                    font-weight="600"
+                  >
+                    Sukapura, Cilincing
+                  </text>
+                  <text
+                    x="438"
+                    y="274"
+                    text-anchor="middle"
+                    fill="#475467"
+                    font-family="Nunito, sans-serif"
+                    font-size="11.5"
+                    font-weight="700"
+                  >
+                    Jakarta Utara 14140
+                  </text>
+
+                  <!-- Cincin riak animasi dan pin lokasi -->
+                  <g transform="translate(278, 134)">
+                    <circle class="map-pulse-ring map-pulse-ring--1" cx="0" cy="0" r="14" fill="none" stroke="#B93827" stroke-width="3" />
+                    <circle class="map-pulse-ring map-pulse-ring--2" cx="0" cy="0" r="14" fill="none" stroke="#F2B705" stroke-width="2.5" />
+                    <g class="map-pin-bob">
+                      <path
+                        d="M 0 0 C -14 -14 -20 -25 -20 -35 A 20 20 0 1 1 20 -35 C 20 -25 14 -14 0 0 Z"
+                        fill="#B93827"
+                        stroke="#1D2939"
+                        stroke-width="2.5"
+                      />
+                      <circle cx="0" cy="-35" r="8" fill="#FFFBF3" />
+                      <circle cx="0" cy="-35" r="4" fill="#F2B705" />
+                    </g>
+                  </g>
+
+                  <!-- Papan nama lokasi -->
+                  <g transform="translate(152, 16)">
+                    <rect x="0" y="0" width="252" height="40" rx="12" fill="#FFFFFF" stroke="#1B6B49" stroke-width="2.5" />
+                    <text
+                      x="126"
+                      y="25"
+                      text-anchor="middle"
+                      fill="#1D2939"
+                      font-family="Fredoka, sans-serif"
+                      font-size="15"
+                      font-weight="600"
+                    >
+                      BKB PAUD Anggrek 06 (No.10)
+                    </text>
+                  </g>
                 </svg>
-                <p class="map-placeholder-label">[Placeholder: Tautan peta resmi belum tersedia]</p>
-                <p class="info-note">
-                  Tautan Google Maps resmi dapat ditambahkan di sini setelah titik lokasi tepat
-                  dikonfirmasi oleh pihak sekolah.
-                </p>
+
+                <div class="animated-map-bar">
+                  <span class="map-address-short">
+                    Jl. Camar 2 Blok C3 No.10, RT.10/RW.6, Sukapura, Cilincing 14140
+                  </span>
+                  <button
+                    type="button"
+                    class="btn-compact"
+                    id="map-pause-btn"
+                    aria-pressed="false"
+                  >
+                    Jeda Animasi Peta
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mode 2: Google Maps Embed Langsung -->
+              <div class="map-embed-wrap" id="embed-map-panel" hidden>
+                <iframe
+                  id="google-maps-iframe"
+                  title="Peta lokasi BKB PAUD Anggrek 06 di Google Maps"
+                  width="560"
+                  height="340"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
               </div>
 
               <div class="location-actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://maps.app.goo.gl/3ZuGRHCyC3PueUfP7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Buka di Google Maps
+                </a>
+                <a
+                  class="btn btn-green"
+                  href="https://wa.me/628128087006"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Chat via WhatsApp
+                </a>
                 <button type="button" class="btn btn-secondary" id="copy-address-btn">
-                  Salin Alamat Wilayah
+                  Salin Alamat Lengkap
                 </button>
                 <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
               </div>
@@ -442,7 +616,7 @@
             <div class="info-panel">
               <h3>Rincian Kontak dan Jadwal</h3>
               <dl class="info-list" id="contact-info-list">
-                <!-- Dirender dinamis dari src/data/schoolContent.js agar mudah diedit -->
+                <!-- Dirender dinamis dari src/data/schoolContent.js -->
               </dl>
             </div>
           </div>
@@ -450,26 +624,153 @@
       </section>
     </main>
 
-    <!-- 6. FOOTER -->
+    <!-- 7. FOOTER -->
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-brand">
           <span class="footer-name">BKB PAUD Anggrek 06</span>
-          <span class="footer-location">Sukapura, Cilincing, Jakarta Utara, DKI Jakarta</span>
+          <span class="footer-location">
+            Jl. Camar 2 Blok C3 No.10, RT.10/RW.6, Sukapura, Cilincing, Jakarta Utara 14140
+          </span>
           <span class="footer-note">
-            Contoh kegiatan dan placeholder kontak dapat diperbarui langsung oleh pihak sekolah.
+            Kontak: 0812-8087-006. Contoh kegiatan dan jadwal yang bertanda placeholder dapat
+            diperbarui oleh pihak sekolah.
           </span>
         </div>
 
         <nav class="footer-links" aria-label="Tautan bawah">
           <a href="#tentang">Tentang</a>
           <a href="#kegiatan">Kegiatan</a>
+          <a href="#reels">Reels IG</a>
           <a href="#galeri">Galeri</a>
           <a href="#kontak">Kontak</a>
           <a href="#beranda">Kembali ke atas</a>
         </nav>
       </div>
     </footer>
+
+    <!-- POPUP PEMANDU 3D: MENJELASKAN APA ITU PAUD -->
+    <dialog id="paud-guide-dialog" class="guide-dialog" aria-labelledby="guide-dialog-title">
+      <div class="guide-dialog-inner">
+        <div class="guide-topbar">
+          <div>
+            <h2 id="guide-dialog-title" class="guide-topbar-title">Mengenal BKB PAUD Anggrek 06</h2>
+            <p id="guide-step-counter" class="guide-step-counter">Langkah 1 dari 3</p>
+          </div>
+          <button type="button" class="btn-compact" id="guide-close-btn">Tutup</button>
+        </div>
+
+        <div class="guide-body-grid">
+          <div class="toy-stage-card" aria-label="Adegan 3D dunia mainan edukatif BKB PAUD Anggrek 06">
+            <div class="toy-canvas-wrap" id="toy-canvas-wrap">
+              <canvas
+                id="toy-canvas"
+                class="toy-canvas"
+                role="img"
+                aria-label="Adegan 3D mainan edukatif berisi balok kayu warna-warni, bunga anggrek, pelangi lembut, awan, bintang emas, dan teman mainan kayu yang melambaikan tangan"
+                hidden
+              ></canvas>
+
+              <!-- Fallback statis bila WebGL tidak tersedia -->
+              <div class="toy-fallback" id="toy-fallback">
+                <svg
+                  viewBox="0 0 400 300"
+                  width="400"
+                  height="300"
+                  role="img"
+                  aria-label="Ilustrasi balok kayu warna-warni, pelangi, awan, bintang, dan bunga anggrek"
+                >
+                  <rect width="400" height="300" rx="16" fill="#EAF6FF" />
+                  <path
+                    d="M70 220 A130 130 0 0 1 330 220"
+                    fill="none"
+                    stroke="#D9533F"
+                    stroke-width="14"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M88 220 A112 112 0 0 1 312 220"
+                    fill="none"
+                    stroke="#F4BE2A"
+                    stroke-width="14"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M106 220 A94 94 0 0 1 294 220"
+                    fill="none"
+                    stroke="#2F8F63"
+                    stroke-width="14"
+                    stroke-linecap="round"
+                  />
+                  <g fill="#FFFFFF">
+                    <circle cx="88" cy="74" r="22" />
+                    <circle cx="110" cy="70" r="26" />
+                    <circle cx="132" cy="78" r="20" />
+                    <circle cx="292" cy="86" r="18" />
+                    <circle cx="312" cy="82" r="22" />
+                    <circle cx="330" cy="88" r="16" />
+                  </g>
+                  <ellipse cx="200" cy="242" rx="146" ry="30" fill="#66B889" />
+                  <rect x="108" y="174" width="58" height="58" rx="12" fill="#1F8A5B" stroke="#1D2939" stroke-width="3" />
+                  <rect x="172" y="178" width="54" height="54" rx="12" fill="#D9533F" stroke="#1D2939" stroke-width="3" />
+                  <rect x="140" y="124" width="52" height="52" rx="12" fill="#F4BE2A" stroke="#1D2939" stroke-width="3" />
+                  <polygon points="166,86 196,124 136,124" fill="#EBCAA0" stroke="#1D2939" stroke-width="3" stroke-linejoin="round" />
+                  <g transform="translate(274, 152)">
+                    <rect x="-4" y="24" width="8" height="58" rx="4" fill="#1F8A5B" />
+                    <circle cx="0" cy="6" r="14" fill="#F3A6C8" stroke="#1D2939" stroke-width="2.5" />
+                    <circle cx="-14" cy="20" r="14" fill="#F3A6C8" stroke="#1D2939" stroke-width="2.5" />
+                    <circle cx="14" cy="20" r="14" fill="#F3A6C8" stroke="#1D2939" stroke-width="2.5" />
+                    <circle cx="0" cy="20" r="9" fill="#F4BE2A" stroke="#1D2939" stroke-width="2.5" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="toy-stage-bar">
+              <p class="toy-hint" id="toy-status" aria-live="polite">
+                Sentuh balok kayu atau bunga anggrek di atas untuk bermain.
+              </p>
+              <div class="toy-controls">
+                <button type="button" class="btn-compact" id="toy-nudge-btn">
+                  Goyangkan Mainan
+                </button>
+                <button
+                  type="button"
+                  class="btn-compact"
+                  id="toy-pause-btn"
+                  aria-pressed="false"
+                >
+                  Jeda Animasi
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-story-panel">
+            <h3 id="guide-step-title" class="guide-story-title">Apa Itu BKB PAUD Anggrek 06?</h3>
+            <p id="guide-step-body" class="guide-story-body"></p>
+            <p id="guide-step-highlight" class="guide-story-highlight"></p>
+
+            <div class="guide-step-dots" role="tablist" aria-label="Pilih langkah penjelasan PAUD">
+              <button type="button" class="btn-compact guide-step-tab" data-guide-step="0" aria-pressed="true">
+                1. Apa Itu PAUD
+              </button>
+              <button type="button" class="btn-compact guide-step-tab" data-guide-step="1" aria-pressed="false">
+                2. Cara Belajar
+              </button>
+              <button type="button" class="btn-compact guide-step-tab" data-guide-step="2" aria-pressed="false">
+                3. Kontak & Lokasi
+              </button>
+            </div>
+
+            <div class="guide-footer-actions">
+              <button type="button" class="btn btn-secondary" id="guide-prev-btn">Sebelumnya</button>
+              <button type="button" class="btn btn-primary" id="guide-next-btn">Lanjut</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
 
     <!-- Dialog Lightbox Galeri Aksesibel -->
     <dialog id="gallery-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-title">

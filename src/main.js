@@ -1,4 +1,13 @@
-import { ACTIVITIES, GALLERY_ITEMS, SCHOOL_INFO } from './data/schoolContent.js';
+import {
+  ACTIVITIES,
+  GALLERY_ITEMS,
+  INSTAGRAM_REELS,
+  PAUD_GUIDE_STEPS,
+  SCHOOL_INFO,
+} from './data/schoolContent.js';
+
+const GUIDE_SEEN_KEY = 'bkbpaud_anggrek06_guide_seen';
+const SAVED_REELS_KEY = 'bkbpaud_anggrek06_custom_reels';
 
 function initMobileMenu() {
   const toggleBtn = document.getElementById('menu-toggle');
@@ -154,6 +163,210 @@ function initActivities() {
   applyFilter('semua');
 }
 
+function parseInstagramReelUrl(rawUrl) {
+  try {
+    const trimmed = String(rawUrl || '').trim();
+    const parsed = new URL(trimmed);
+    const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+    if (host !== 'instagram.com' && host !== 'm.instagram.com') return null;
+
+    const match = parsed.pathname.match(/^\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
+    if (!match) return null;
+
+    const kind = match[1] === 'p' ? 'p' : 'reel';
+    const shortcode = match[2];
+    return {
+      shortcode,
+      canonicalUrl: `https://www.instagram.com/${kind}/${shortcode}/`,
+      embedUrl: `https://www.instagram.com/${kind}/${shortcode}/embed/captioned/`,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function initInstagramReels() {
+  const grid = document.getElementById('reels-grid');
+  const form = document.getElementById('reel-add-form');
+  const urlInput = document.getElementById('reel-url-input');
+  const titleInput = document.getElementById('reel-title-input');
+  const feedbackEl = document.getElementById('reel-form-feedback');
+  const copyConfigBtn = document.getElementById('copy-reels-config-btn');
+
+  if (!grid) return;
+
+  function loadSavedReels() {
+    try {
+      const raw = localStorage.getItem(SAVED_REELS_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveCustomReels(list) {
+    try {
+      localStorage.setItem(SAVED_REELS_KEY, JSON.stringify(list));
+    } catch {
+      // Abaikan jika penyimpanan lokal dibatasi browser
+    }
+  }
+
+  let customReels = loadSavedReels();
+
+  function getCombinedReels() {
+    const base = INSTAGRAM_REELS.map((item) => ({ ...item, isCustom: false }));
+    const extras = customReels.map((item) => ({ ...item, isCustom: true }));
+    return [...base, ...extras];
+  }
+
+  function renderReels() {
+    const allReels = getCombinedReels();
+    grid.innerHTML = '';
+
+    if (allReels.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'reels-empty-card';
+      empty.innerHTML = `
+        <div class="reels-empty-copy">
+          <h3>Belum ada tautan Reel yang disematkan di halaman ini</h3>
+          <p>
+            Anda dapat langsung menonton seluruh video kegiatan terbaru di tab Reels resmi
+            <strong>${SCHOOL_INFO.instagramHandle}</strong>, atau tempel tautan Reel dari akun
+            tersebut pada kolom di bawah ini agar langsung tampil dalam satu halaman.
+          </p>
+        </div>
+        <a
+          class="btn btn-secondary"
+          href="${SCHOOL_INFO.instagramReelsUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Lihat Tab Reels ${SCHOOL_INFO.instagramHandle}
+        </a>
+      `;
+      grid.appendChild(empty);
+      return;
+    }
+
+    allReels.forEach((entry) => {
+      const parsed = parseInstagramReelUrl(entry.url);
+      if (!parsed) return;
+
+      const card = document.createElement('article');
+      card.className = 'reel-card';
+
+      const headingTitle = entry.title ? entry.title : `Reel ${SCHOOL_INFO.instagramHandle}`;
+
+      const head = document.createElement('div');
+      head.className = 'reel-card-head';
+
+      const titleEl = document.createElement('h3');
+      titleEl.textContent = headingTitle;
+      head.appendChild(titleEl);
+
+      if (entry.isCustom) {
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'btn-compact';
+        removeBtn.textContent = 'Hapus';
+        removeBtn.setAttribute('aria-label', `Hapus Reel ${headingTitle}`);
+        removeBtn.addEventListener('click', () => {
+          customReels = customReels.filter((r) => r.url !== entry.url);
+          saveCustomReels(customReels);
+          renderReels();
+          if (feedbackEl) {
+            feedbackEl.textContent = 'Tautan Reel dihapus dari pratinjau halaman.';
+          }
+        });
+        head.appendChild(removeBtn);
+      }
+
+      const embedWrap = document.createElement('div');
+      embedWrap.className = 'reel-embed-frame';
+
+      const iframe = document.createElement('iframe');
+      iframe.src = parsed.embedUrl;
+      iframe.title = `${headingTitle} dari Instagram ${SCHOOL_INFO.instagramHandle}`;
+      iframe.width = '360';
+      iframe.height = '580';
+      iframe.loading = 'lazy';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      embedWrap.appendChild(iframe);
+
+      const foot = document.createElement('div');
+      foot.className = 'reel-card-foot';
+      foot.innerHTML = `
+        <a href="${parsed.canonicalUrl}" target="_blank" rel="noopener noreferrer">
+          Buka Video Asli di Instagram
+        </a>
+      `;
+
+      card.appendChild(head);
+      card.appendChild(embedWrap);
+      card.appendChild(foot);
+      grid.appendChild(card);
+    });
+  }
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const rawUrl = urlInput?.value.trim() || '';
+    const rawTitle = titleInput?.value.trim() || '';
+    const parsed = parseInstagramReelUrl(rawUrl);
+
+    if (!parsed) {
+      if (feedbackEl) {
+        feedbackEl.textContent =
+          'Format tautan belum sesuai. Gunakan tautan seperti https://www.instagram.com/reel/KODE_VIDEO/';
+      }
+      urlInput?.focus();
+      return;
+    }
+
+    const exists = getCombinedReels().some((item) => {
+      const p = parseInstagramReelUrl(item.url);
+      return p && p.shortcode === parsed.shortcode;
+    });
+
+    if (exists) {
+      if (feedbackEl) {
+        feedbackEl.textContent = 'Reel tersebut sudah tampil di halaman ini.';
+      }
+      return;
+    }
+
+    customReels.push({
+      url: parsed.canonicalUrl,
+      title: rawTitle || `Kegiatan ${SCHOOL_INFO.name}`,
+    });
+    saveCustomReels(customReels);
+    renderReels();
+
+    if (urlInput) urlInput.value = '';
+    if (titleInput) titleInput.value = '';
+    if (feedbackEl) {
+      feedbackEl.textContent = 'Reel berhasil ditambahkan dan ditampilkan di halaman ini.';
+    }
+  });
+
+  copyConfigBtn?.addEventListener('click', async () => {
+    const combined = getCombinedReels().map(({ url, title }) => ({ url, title }));
+    const snippet = `export const INSTAGRAM_REELS = ${JSON.stringify(combined, null, 2)};`;
+    const copied = await copyTextToClipboard(snippet);
+    if (feedbackEl) {
+      feedbackEl.textContent = copied
+        ? 'Kode daftar INSTAGRAM_REELS berhasil disalin. Tempel di src/data/schoolContent.js agar tampil untuk semua pengunjung.'
+        : 'Tidak dapat menyalin otomatis. Salin tautan secara manual ke src/data/schoolContent.js.';
+    }
+  });
+
+  renderReels();
+}
+
 function initGallery() {
   const grid = document.getElementById('gallery-grid');
   const dialog = document.getElementById('gallery-lightbox');
@@ -271,21 +484,70 @@ function initGallery() {
   });
 }
 
-function initContactSection() {
+async function copyTextToClipboard(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function initContactAndAnimatedMap() {
   const listEl = document.getElementById('contact-info-list');
   const copyBtn = document.getElementById('copy-address-btn');
   const feedbackEl = document.getElementById('copy-feedback');
 
+  const modeAnimatedBtn = document.getElementById('map-mode-animated');
+  const modeEmbedBtn = document.getElementById('map-mode-embed');
+  const animatedPanel = document.getElementById('animated-map-panel');
+  const embedPanel = document.getElementById('embed-map-panel');
+  const mapIframe = document.getElementById('google-maps-iframe');
+  const mapPauseBtn = document.getElementById('map-pause-btn');
+
   if (listEl) {
     listEl.innerHTML = '';
-    SCHOOL_INFO.contactPlaceholders.forEach((entry) => {
+    SCHOOL_INFO.contactItems.forEach((entry) => {
       const wrapper = document.createElement('div');
       wrapper.className = 'info-row';
-      const valueClass = entry.isPlaceholder ? 'info-value info-value--placeholder' : 'info-value';
+
+      let valueMarkup = `<span class="${
+        entry.isPlaceholder ? 'info-value info-value--placeholder' : 'info-value'
+      }">${entry.value}</span>`;
+
+      if (entry.href && entry.telHref) {
+        valueMarkup = `
+          <div class="info-link-group">
+            <a class="info-link" href="${entry.telHref}">${entry.value}</a>
+            <a class="info-link info-link--wa" href="${entry.href}" target="_blank" rel="noopener noreferrer">
+              Buka WhatsApp
+            </a>
+          </div>
+        `;
+      } else if (entry.href) {
+        valueMarkup = `
+          <a class="info-link" href="${entry.href}" target="_blank" rel="noopener noreferrer">
+            ${entry.value}
+          </a>
+        `;
+      }
+
       wrapper.innerHTML = `
         <dt>${entry.label}</dt>
         <dd>
-          <span class="${valueClass}">${entry.value}</span>
+          ${valueMarkup}
           <span class="info-note">${entry.note}</span>
         </dd>
       `;
@@ -293,32 +555,66 @@ function initContactSection() {
     });
   }
 
-  if (copyBtn && feedbackEl) {
-    copyBtn.addEventListener('click', async () => {
-      const addressText = `${SCHOOL_INFO.name}, ${SCHOOL_INFO.shortLocation}`;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(addressText);
-        } else {
-          const temp = document.createElement('textarea');
-          temp.value = addressText;
-          temp.setAttribute('readonly', '');
-          temp.style.position = 'fixed';
-          temp.style.opacity = '0';
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand('copy');
-          document.body.removeChild(temp);
-        }
-        feedbackEl.textContent = 'Alamat wilayah berhasil disalin.';
-      } catch {
-        feedbackEl.textContent = 'Tidak dapat menyalin otomatis. Anda bisa menyalin teks alamat secara manual.';
-      }
-    });
+  let embedLoaded = false;
+
+  function setMapMode(mode) {
+    const isAnimated = mode === 'animated';
+    modeAnimatedBtn?.setAttribute('aria-pressed', String(isAnimated));
+    modeEmbedBtn?.setAttribute('aria-pressed', String(!isAnimated));
+    if (animatedPanel) animatedPanel.hidden = !isAnimated;
+    if (embedPanel) embedPanel.hidden = isAnimated;
+
+    if (!isAnimated && mapIframe && !embedLoaded) {
+      mapIframe.src = SCHOOL_INFO.mapsEmbedUrl;
+      embedLoaded = true;
+    }
   }
+
+  modeAnimatedBtn?.addEventListener('click', () => setMapMode('animated'));
+  modeEmbedBtn?.addEventListener('click', () => setMapMode('embed'));
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let mapPaused = reducedMotion.matches;
+
+  function syncMapMotion() {
+    if (!animatedPanel || !mapPauseBtn) return;
+    animatedPanel.classList.toggle('is-paused', mapPaused);
+    mapPauseBtn.setAttribute('aria-pressed', String(mapPaused));
+    mapPauseBtn.textContent = mapPaused ? 'Jalankan Animasi Peta' : 'Jeda Animasi Peta';
+  }
+
+  syncMapMotion();
+
+  mapPauseBtn?.addEventListener('click', () => {
+    mapPaused = !mapPaused;
+    syncMapMotion();
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    const addressText = `${SCHOOL_INFO.name}, ${SCHOOL_INFO.fullAddress} (${SCHOOL_INFO.coordinates.label})`;
+    const ok = await copyTextToClipboard(addressText);
+    if (feedbackEl) {
+      feedbackEl.textContent = ok
+        ? 'Alamat lengkap dan koordinat berhasil disalin.'
+        : 'Tidak dapat menyalin otomatis. Anda bisa menyalin teks alamat secara manual.';
+    }
+  });
 }
 
-async function initHeroToyStage() {
+function initPaudGuidePopup() {
+  const dialog = document.getElementById('paud-guide-dialog');
+  const openBtnHero = document.getElementById('open-guide-btn');
+  const openBtnInline = document.getElementById('open-guide-inline-btn');
+  const closeBtn = document.getElementById('guide-close-btn');
+  const prevBtn = document.getElementById('guide-prev-btn');
+  const nextBtn = document.getElementById('guide-next-btn');
+  const stepTabs = Array.from(document.querySelectorAll('[data-guide-step]'));
+
+  const counterEl = document.getElementById('guide-step-counter');
+  const titleEl = document.getElementById('guide-step-title');
+  const bodyEl = document.getElementById('guide-step-body');
+  const highlightEl = document.getElementById('guide-step-highlight');
+
   const canvas = document.getElementById('toy-canvas');
   const wrap = document.getElementById('toy-canvas-wrap');
   const fallback = document.getElementById('toy-fallback');
@@ -326,42 +622,139 @@ async function initHeroToyStage() {
   const pauseBtn = document.getElementById('toy-pause-btn');
   const nudgeBtn = document.getElementById('toy-nudge-btn');
 
-  let toyController = null;
-  try {
-    const { initToyWorld } = await import('./three/toyWorld.js');
-    toyController = initToyWorld({
-      canvas,
-      container: wrap,
-      fallbackEl: fallback,
-      onInteract(message) {
-        if (statusEl) {
-          statusEl.textContent = message;
-        }
-      },
-    });
-  } catch {
-    toyController = null;
-  }
+  if (!dialog) return;
 
-  if (!toyController) {
-    if (pauseBtn) pauseBtn.hidden = true;
-    if (nudgeBtn) nudgeBtn.hidden = true;
-    if (statusEl) {
-      statusEl.textContent = 'Menampilkan ilustrasi mainan versi statis agar tetap ringan di perangkat ini.';
+  let currentStep = 0;
+  let lastTrigger = null;
+  let toyController = null;
+  let toyInitialized = false;
+
+  async function ensureToyWorldReady() {
+    if (toyInitialized) {
+      toyController?.resize?.();
+      return;
     }
-    return;
+    toyInitialized = true;
+    try {
+      const { initToyWorld } = await import('./three/toyWorld.js');
+      toyController = initToyWorld({
+        canvas,
+        container: wrap,
+        fallbackEl: fallback,
+        onInteract(message) {
+          if (statusEl) statusEl.textContent = message;
+        },
+      });
+    } catch {
+      toyController = null;
+    }
+
+    if (!toyController) {
+      if (pauseBtn) pauseBtn.hidden = true;
+      if (nudgeBtn) nudgeBtn.hidden = true;
+      if (statusEl) {
+        statusEl.textContent = 'Menampilkan ilustrasi mainan versi statis agar tetap ringan.';
+      }
+      return;
+    }
+
+    syncPauseButton();
   }
 
   function syncPauseButton() {
-    if (!pauseBtn) return;
+    if (!pauseBtn || !toyController) return;
     const paused = toyController.isPaused();
     pauseBtn.setAttribute('aria-pressed', String(paused));
     pauseBtn.textContent = paused ? 'Jalankan Animasi' : 'Jeda Animasi';
   }
 
-  syncPauseButton();
+  function renderStep(stepIndex, shouldNudge = true) {
+    const safeIdx = Math.max(0, Math.min(PAUD_GUIDE_STEPS.length - 1, stepIndex));
+    currentStep = safeIdx;
+    const step = PAUD_GUIDE_STEPS[safeIdx];
+
+    if (counterEl) counterEl.textContent = `Langkah ${safeIdx + 1} dari ${PAUD_GUIDE_STEPS.length}`;
+    if (titleEl) titleEl.textContent = step.stepTitle;
+    if (bodyEl) bodyEl.textContent = step.body;
+    if (highlightEl) highlightEl.textContent = step.highlight;
+
+    stepTabs.forEach((tab, idx) => {
+      tab.setAttribute('aria-pressed', String(idx === safeIdx));
+    });
+
+    if (prevBtn) {
+      prevBtn.disabled = safeIdx === 0;
+    }
+    if (nextBtn) {
+      nextBtn.textContent =
+        safeIdx === PAUD_GUIDE_STEPS.length - 1 ? 'Mulai Jelajahi Halaman' : 'Lanjut';
+    }
+
+    if (shouldNudge && toyController) {
+      toyController.triggerGroup(step.toyTarget);
+    }
+  }
+
+  async function openGuide(triggerEl = null, stepIndex = 0) {
+    lastTrigger = triggerEl;
+    renderStep(stepIndex, false);
+
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+
+    try {
+      sessionStorage.setItem(GUIDE_SEEN_KEY, '1');
+    } catch {
+      // Abaikan bila sessionStorage tidak tersedia
+    }
+
+    await ensureToyWorldReady();
+    window.requestAnimationFrame(() => {
+      toyController?.resize?.();
+      toyController?.triggerGroup?.(PAUD_GUIDE_STEPS[currentStep].toyTarget);
+    });
+    closeBtn?.focus();
+  }
+
+  function closeGuide() {
+    if (typeof dialog.close === 'function') {
+      if (dialog.open) dialog.close();
+    } else {
+      dialog.removeAttribute('open');
+    }
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+  }
+
+  openBtnHero?.addEventListener('click', () => openGuide(openBtnHero, 0));
+  openBtnInline?.addEventListener('click', () => openGuide(openBtnInline, 0));
+  closeBtn?.addEventListener('click', closeGuide);
+
+  prevBtn?.addEventListener('click', () => {
+    if (currentStep > 0) renderStep(currentStep - 1, true);
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    if (currentStep < PAUD_GUIDE_STEPS.length - 1) {
+      renderStep(currentStep + 1, true);
+    } else {
+      closeGuide();
+    }
+  });
+
+  stepTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const idx = Number(tab.getAttribute('data-guide-step') || 0);
+      renderStep(idx, true);
+    });
+  });
 
   pauseBtn?.addEventListener('click', () => {
+    if (!toyController) return;
     const nextPaused = !toyController.isPaused();
     toyController.setPaused(nextPaused);
     syncPauseButton();
@@ -373,12 +766,38 @@ async function initHeroToyStage() {
   });
 
   nudgeBtn?.addEventListener('click', () => {
-    toyController.triggerAllToys();
+    toyController?.triggerAllToys();
   });
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) {
+      closeGuide();
+    }
+  });
+
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeGuide();
+  });
+
+  // Tampilkan popup pemandu 3D otomatis sekali pada kunjungan pertama sesi ini
+  let alreadySeen = false;
+  try {
+    alreadySeen = sessionStorage.getItem(GUIDE_SEEN_KEY) === '1';
+  } catch {
+    alreadySeen = false;
+  }
+
+  if (!alreadySeen) {
+    window.setTimeout(() => {
+      openGuide(openBtnHero, 0);
+    }, 350);
+  }
 }
 
 initMobileMenu();
 initActivities();
+initInstagramReels();
 initGallery();
-initContactSection();
-initHeroToyStage();
+initContactAndAnimatedMap();
+initPaudGuidePopup();

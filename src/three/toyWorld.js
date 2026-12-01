@@ -136,19 +136,34 @@ export function initToyWorld({ canvas, container, fallbackEl, onInteract }) {
   blockGreen.position.set(-1.18, 0.48, 0.32);
   blockGreen.rotation.y = 0.24;
   world.add(blockGreen);
-  registerToy(blockGreen, 'Balok hijau bergoyang lembut', blockGreen.position, blockGreen.rotation);
+  const toyBlockGreen = registerToy(
+    blockGreen,
+    'Balok hijau bergoyang lembut',
+    blockGreen.position,
+    blockGreen.rotation
+  );
 
   const blockCoral = createToyBlock(0.84, matCoral, matCream);
   blockCoral.position.set(-0.22, 0.44, 0.46);
   blockCoral.rotation.y = -0.18;
   world.add(blockCoral);
-  registerToy(blockCoral, 'Balok merah hangat memantul pelan', blockCoral.position, blockCoral.rotation);
+  const toyBlockCoral = registerToy(
+    blockCoral,
+    'Balok merah hangat memantul pelan',
+    blockCoral.position,
+    blockCoral.rotation
+  );
 
   const blockGold = createToyBlock(0.76, matGold, matCream);
   blockGold.position.set(-0.7, 1.28, 0.36);
   blockGold.rotation.y = 0.08;
   world.add(blockGold);
-  registerToy(blockGold, 'Balok kuning di puncak ikut bergoyang', blockGold.position, blockGold.rotation);
+  const toyBlockGold = registerToy(
+    blockGold,
+    'Balok kuning di puncak ikut bergoyang',
+    blockGold.position,
+    blockGold.rotation
+  );
 
   // Small wooden triangle roof resting on top of the gold block
   const roofMesh = new THREE.Mesh(new THREE.ConeGeometry(0.56, 0.52, 4), matWood);
@@ -206,7 +221,7 @@ export function initToyWorld({ canvas, container, fallbackEl, onInteract }) {
   buddyGroup.add(leftArm);
 
   world.add(buddyGroup);
-  registerToy(
+  const toyBuddy = registerToy(
     buddyGroup,
     'Teman mainan kayu melambaikan tangan menyapa',
     buddyGroup.position,
@@ -250,7 +265,12 @@ export function initToyWorld({ canvas, container, fallbackEl, onInteract }) {
   orchidGroup.add(blossom);
 
   world.add(orchidGroup);
-  registerToy(orchidGroup, 'Bunga anggrek bergoyang ceria', orchidGroup.position, orchidGroup.rotation);
+  const toyOrchid = registerToy(
+    orchidGroup,
+    'Bunga anggrek bergoyang ceria',
+    orchidGroup.position,
+    orchidGroup.rotation
+  );
 
   // 5. Soft pastel rainbow arch framing the background
   const rainbowGroup = new THREE.Group();
@@ -537,6 +557,27 @@ export function initToyWorld({ canvas, container, fallbackEl, onInteract }) {
     }
   }
 
+  function triggerGroup(target) {
+    if (target === 'buddy') {
+      nudgeToy(toyBuddy, false);
+      window.setTimeout(() => nudgeToy(toyOrchid, false), 90);
+      if (typeof onInteract === 'function') {
+        onInteract('Teman mainan kayu dan bunga anggrek menyapa hangat');
+      }
+      return;
+    }
+    if (target === 'blocks') {
+      [toyBlockGreen, toyBlockCoral, toyBlockGold].forEach((toy, idx) => {
+        window.setTimeout(() => nudgeToy(toy, false), idx * 80);
+      });
+      if (typeof onInteract === 'function') {
+        onInteract('Balok kayu warna-warni bergoyang lembut');
+      }
+      return;
+    }
+    triggerAllToys();
+  }
+
   function setPaused(paused) {
     userPaused = Boolean(paused);
     syncLoop();
@@ -560,6 +601,8 @@ export function initToyWorld({ canvas, container, fallbackEl, onInteract }) {
     setPaused,
     isPaused,
     triggerAllToys,
+    triggerGroup,
+    resize: handleResize,
     destroy() {
       if (rafId) cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
