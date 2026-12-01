@@ -20,10 +20,15 @@ export const SCHOOL_INFO = {
   phoneDisplay: '0812-8087-006',
   phoneHref: 'tel:+628128087006',
   whatsappUrl: 'https://wa.me/628128087006',
+  registrationFormUrl: 'https://forms.gle/58KAu27BzLhbNbaW6',
+  learningHours: '08:30 sampai 11:00 WIB',
   instagramHandle: '@bkbpaud_anggrek06sukapura',
   instagramProfileUrl: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/',
   instagramEmbedUrl: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/embed/',
   instagramReelsUrl: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/reels/',
+  youtubeHandle: '@bkbpaudanggrek06sukapura26',
+  youtubeChannelUrl: 'https://www.youtube.com/@bkbpaudanggrek06sukapura26',
+  youtubeShortsUrl: 'https://www.youtube.com/@bkbpaudanggrek06sukapura26/shorts',
   contactItems: [
     {
       label: 'Alamat Lengkap',
@@ -31,6 +36,19 @@ export const SCHOOL_INFO = {
         'Jl. Camar 2 Blok C3 No.10, RT.10/RW.6, Sukapura, Kec. Cilincing, Jkt Utara, Daerah Khusus Ibukota Jakarta 14140',
       isPlaceholder: false,
       note: 'Koordinat peta: -6.152456795650043, 106.92163917256525',
+    },
+    {
+      label: 'Jam Belajar',
+      value: '08:30 sampai 11:00 WIB',
+      isPlaceholder: false,
+      note: 'Jadwal kegiatan bermain dan belajar pagi di BKB PAUD Anggrek 06.',
+    },
+    {
+      label: 'Formulir Pendaftaran',
+      value: 'Daftar Online (Google Form)',
+      href: 'https://forms.gle/58KAu27BzLhbNbaW6',
+      isPlaceholder: false,
+      note: 'Isi formulir pendaftaran resmi secara daring untuk calon peserta didik baru.',
     },
     {
       label: 'Contact Person / WhatsApp',
@@ -41,26 +59,46 @@ export const SCHOOL_INFO = {
       note: 'Hubungi via WhatsApp atau telepon untuk pertanyaan seputar kegiatan dan pendaftaran.',
     },
     {
-      label: 'Instagram Resmi',
+      label: 'Instagram & YouTube Resmi',
       value: '@bkbpaud_anggrek06sukapura',
       href: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/',
+      secondLabel: 'YouTube Shorts',
+      secondHref: 'https://www.youtube.com/@bkbpaudanggrek06sukapura26/shorts',
       isPlaceholder: false,
-      note: 'Postingan foto dan video kegiatan harian langsung dari akun Instagram resmi sekolah.',
-    },
-    {
-      label: 'Jam Belajar',
-      value: '[Belum diisi pihak sekolah]',
-      isPlaceholder: true,
-      note: 'Isi hari aktif dan jadwal masuk serta pulang anak.',
+      note: 'Ikuti dokumentasi foto dan video kegiatan anak di Instagram dan YouTube resmi sekolah.',
     },
     {
       label: 'Informasi Biaya',
       value: '[Belum diisi pihak sekolah]',
       isPlaceholder: true,
-      note: 'Isi keterangan pendaftaran atau iuran resmi apabila sudah tersedia.',
+      note: 'Silakan hubungi kontak 0812-8087-006 atau isi keterangan resmi apabila sudah tersedia.',
     },
   ],
 };
+
+// Video YouTube Shorts resmi dari channel @bkbpaudanggrek06sukapura26 yang mendukung embed langsung
+export const YOUTUBE_SHORTS = [
+  {
+    id: '88kLBKZfVtc',
+    title: 'Kegiatan Anak 26 September 2025',
+    url: 'https://www.youtube.com/shorts/88kLBKZfVtc',
+  },
+  {
+    id: 'VZIElRRXv2M',
+    title: 'Pentas Seni 2024 x Bazar UMKM RW 06',
+    url: 'https://www.youtube.com/shorts/VZIElRRXv2M',
+  },
+  {
+    id: 'ysAYY3anV0U',
+    title: 'Yuk Buat Kincir Anginmu',
+    url: 'https://www.youtube.com/shorts/ysAYY3anV0U',
+  },
+  {
+    id: 'yCi49yRbn3s',
+    title: 'Video Kegiatan Anak BKB PAUD Anggrek 06',
+    url: 'https://www.youtube.com/shorts/yCi49yRbn3s',
+  },
+];
 
 export const PAUD_GUIDE_STEPS = [
   {
@@ -68,7 +106,7 @@ export const PAUD_GUIDE_STEPS = [
     toyTarget: 'buddy',
     body:
       'BKB PAUD (Bina Keluarga Balita Pendidikan Anak Usia Dini) adalah ruang belajar ramah anak sebelum masuk sekolah dasar. Di BKB PAUD Anggrek 06, anak belajar mengenal diri, teman, dan lingkungan dengan cara yang hangat dan ceria.',
-    highlight: 'Berlokasi di Jl. Camar 2 Blok C3 No.10, Sukapura, Cilincing, Jakarta Utara.',
+    highlight: 'Berlokasi di Jl. Camar 2 Blok C3 No.10, Sukapura, Cilincing. Jam belajar: 08:30 sampai 11:00 WIB.',
   },
   {
     stepTitle: 'Bermain Sambil Belajar Setiap Hari',
@@ -78,11 +116,11 @@ export const PAUD_GUIDE_STEPS = [
     highlight: 'Sentuh balok atau tombol Goyangkan Mainan untuk melihat interaksi mainan 3D.',
   },
   {
-    stepTitle: 'Didampingi Pendidik dan Orang Tua',
+    stepTitle: 'Pendaftaran Mudah & Terbuka untuk Orang Tua',
     toyTarget: 'all',
     body:
-      'Orang tua dan guru saling berkomunikasi agar kebiasaan baik di sekolah juga terus tumbuh di rumah. Anda dapat melihat dokumentasi foto, Reels Instagram, peta lokasi, atau menghubungi kontak 0812-8087-006.',
-    highlight: 'Klik Mulai Jelajahi Halaman untuk melihat profil, galeri, Reels, dan peta lokasi.',
+      'Orang tua dapat melihat dokumentasi kegiatan kami lewat Instagram, YouTube Shorts, dan galeri foto di halaman ini, lalu langsung mengisi formulir pendaftaran online atau menghubungi WhatsApp 0812-8087-006.',
+    highlight: 'Klik Mulai Jelajahi Halaman untuk melihat formulir pendaftaran, video, dan peta lokasi.',
   },
 ];
 

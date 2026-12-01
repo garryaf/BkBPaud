@@ -3,6 +3,7 @@ import {
   GALLERY_ITEMS,
   PAUD_GUIDE_STEPS,
   SCHOOL_INFO,
+  YOUTUBE_SHORTS,
 } from './data/schoolContent.js';
 
 const GUIDE_SEEN_KEY = 'bkbpaud_anggrek06_guide_seen';
@@ -159,6 +160,40 @@ function initActivities() {
   });
 
   applyFilter('semua');
+}
+
+function initYoutubeShorts() {
+  const grid = document.getElementById('youtube-shorts-grid');
+  if (!grid) return;
+
+  grid.innerHTML = '';
+
+  YOUTUBE_SHORTS.forEach((video) => {
+    const card = document.createElement('article');
+    card.className = 'short-card';
+
+    card.innerHTML = `
+      <div class="short-embed-wrap">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/${video.id}?rel=0"
+          title="YouTube Shorts: ${video.title} (${SCHOOL_INFO.name})"
+          width="315"
+          height="560"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="short-card-body">
+        <h3>${video.title}</h3>
+        <a href="${video.url}" target="_blank" rel="noopener noreferrer">
+          Tonton di YouTube
+        </a>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
 }
 
 function initGallery() {
@@ -327,6 +362,17 @@ function initContactAndAnimatedMap() {
             <a class="info-link" href="${entry.telHref}">${entry.value}</a>
             <a class="info-link info-link--wa" href="${entry.href}" target="_blank" rel="noopener noreferrer">
               Buka WhatsApp
+            </a>
+          </div>
+        `;
+      } else if (entry.href && entry.secondHref) {
+        valueMarkup = `
+          <div class="info-link-group">
+            <a class="info-link" href="${entry.href}" target="_blank" rel="noopener noreferrer">
+              ${entry.value}
+            </a>
+            <a class="info-link info-link--wa" href="${entry.secondHref}" target="_blank" rel="noopener noreferrer">
+              ${entry.secondLabel}
             </a>
           </div>
         `;
@@ -591,6 +637,7 @@ function initPaudGuidePopup() {
 
 initMobileMenu();
 initActivities();
+initYoutubeShorts();
 initGallery();
 initContactAndAnimatedMap();
 initPaudGuidePopup();
