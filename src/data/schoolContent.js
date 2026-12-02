@@ -1,8 +1,13 @@
 import imgFotoBersama from '../../assets/images/WhatsApp Image 2026-12-01 at 20.28.42.jpeg';
 import imgSimpaiPagi from '../../assets/images/WhatsApp Image 2026-12-01 at 20.31.22.jpeg';
+import imgBelajarMenggambar from '../../assets/images/beajar menggambar.jpeg';
+import imgBelajarSholat from '../../assets/images/belajar sholat.jpeg';
 import imgKebersamaanOrangTua from '../../assets/images/bkbpaudibuibu.jpeg';
 import imgOlahragaSimpai from '../../assets/images/kegiatan anak tk.jpeg';
 import imgBelajarKelas from '../../assets/images/kegiatanpaudanggrek.jpeg';
+import imgMewarnaiKrayon from '../../assets/images/paud anggrek belajar menggambar.jpeg';
+import imgKelasCeria from '../../assets/images/paud anggrek kegiatan di dalam kelas.jpeg';
+import imgLuarKelas from '../../assets/images/paud anggrek kegiatan di luar kelas.jpeg';
 
 export const SCHOOL_INFO = {
   name: 'BKB PAUD Anggrek 06',
@@ -24,7 +29,6 @@ export const SCHOOL_INFO = {
   learningHours: '08:30 sampai 11:00 WIB',
   instagramHandle: '@bkbpaud_anggrek06sukapura',
   instagramProfileUrl: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/',
-  instagramEmbedUrl: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/embed/',
   instagramReelsUrl: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/reels/',
   youtubeHandle: '@bkbpaudanggrek06sukapura26',
   youtubeChannelUrl: 'https://www.youtube.com/@bkbpaudanggrek06sukapura26',
@@ -112,7 +116,7 @@ export const PAUD_GUIDE_STEPS = [
     stepTitle: 'Bermain Sambil Belajar Setiap Hari',
     toyTarget: 'blocks',
     body:
-      'Anak usia dini belajar paling baik lewat permainan. Menyusun balok kayu, menggambar, bernyanyi, bercerita, dan melompati simpai di halaman membantu melatih motorik, bahasa, serta rasa percaya diri.',
+      'Anak usia dini belajar paling baik lewat permainan. Menyusun balok kayu, menggambar, mewarnai, pembiasaan ibadah, dan kegiatan luar kelas membantu melatih motorik, kreativitas, serta rasa percaya diri.',
     highlight: 'Sentuh balok atau tombol Goyangkan Mainan untuk melihat interaksi mainan 3D.',
   },
   {
@@ -126,53 +130,68 @@ export const PAUD_GUIDE_STEPS = [
 
 export const ACTIVITIES = [
   {
-    id: 'bermain-belajar',
-    title: 'Bermain Sambil Belajar',
+    id: 'kegiatan-dalam-kelas',
+    title: 'Bermain Sambil Belajar di Kelas',
     category: 'kelas',
     categoryLabel: 'Di Dalam Kelas',
-    isExample: true,
+    isExample: false,
     featured: true,
     summary:
-      'Anak mengenal huruf, angka, warna, dan bentuk melalui balok kayu, buku latihan, dan permainan meja bersama teman sebaya.',
+      'Anak mengenal huruf, angka, warna, dan bentuk di ruang kelas yang ceria bersama pendidik, menggunakan buku latihan, balok kayu, dan alat mewarnai.',
     image: {
-      src: imgBelajarKelas,
-      width: 1200,
-      height: 1600,
-      alt: 'Beberapa anak duduk mengelilingi meja merah di dalam kelas sambil menulis di buku latihan dengan rak balok kayu di belakang mereka',
+      src: imgKelasCeria,
+      width: 3119,
+      height: 4160,
+      alt: 'Anak-anak berseragam kotak merah putih duduk mengelilingi meja merah di ruang kelas kuning cerah sambil menggambar dan belajar didampingi ibu guru',
     },
-  },
-  {
-    id: 'gerak-motorik',
-    title: 'Gerak dan Permainan Luar Ruangan',
-    category: 'luar',
-    categoryLabel: 'Di Luar Ruangan',
-    isExample: true,
-    featured: false,
-    iconType: 'hoop',
-    summary:
-      'Melatih keseimbangan, keberanian, dan koordinasi tubuh lewat permainan melompati simpai dan aktivitas gerak pagi di halaman.',
   },
   {
     id: 'menggambar-mewarnai',
     title: 'Menggambar dan Mewarnai',
     category: 'kelas',
     categoryLabel: 'Di Dalam Kelas',
-    isExample: true,
+    isExample: false,
     featured: false,
-    iconType: 'crayon',
+    image: {
+      src: imgBelajarMenggambar,
+      width: 1200,
+      height: 1600,
+      alt: 'Anak-anak berseragam kuning hijau duduk di meja merah kelas sambil menggambar dan mewarnai menggunakan pensil warna',
+    },
     summary:
-      'Mengasah imajinasi dan kekuatan jari anak lewat coretan warna, kertas gambar, dan karya sederhana yang bisa dibawa pulang.',
+      'Mengasah imajinasi, koordinasi tangan, dan keberanian berkarya lewat latihan menggambar menggunakan pensil warna dan krayon.',
   },
   {
-    id: 'cerita-bernyanyi',
-    title: 'Membaca Cerita dan Bernyanyi',
+    id: 'belajar-sholat',
+    title: 'Pembiasaan Ibadah dan Belajar Sholat',
     category: 'kelas',
     categoryLabel: 'Di Dalam Kelas',
-    isExample: true,
+    isExample: false,
     featured: false,
-    iconType: 'book',
+    image: {
+      src: imgBelajarSholat,
+      width: 1152,
+      height: 864,
+      alt: 'Anak-anak mengenakan mukena dan peci duduk rapi di atas sajadah di dalam ruang kelas saat kegiatan belajar sholat bersama',
+    },
     summary:
-      'Menumbuhkan kosakata, keberanian berbicara, dan suasana akrab lewat dongeng bergambar serta lagu anak yang riang.',
+      'Mengenalkan kebiasaan baik, doa harian, dan gerakan sholat sederhana secara lembut bersama teman-teman di ruang kelas.',
+  },
+  {
+    id: 'kegiatan-luar-kelas',
+    title: 'Kegiatan Luar Kelas dan Motorik',
+    category: 'luar',
+    categoryLabel: 'Di Luar Ruangan',
+    isExample: false,
+    featured: false,
+    image: {
+      src: imgLuarKelas,
+      width: 1200,
+      height: 1600,
+      alt: 'Anak-anak berseragam kuning hijau duduk melingkar di lapangan hijau yang rindang sambil menggambar menggunakan papan alas',
+    },
+    summary:
+      'Aktivitas menggambar di halaman terbuka dan permainan melompati simpai untuk melatih keseimbangan serta semangat bergerak pagi.',
   },
 ];
 
@@ -187,12 +206,57 @@ export const GALLERY_ITEMS = [
     alt: 'Murid-murid berseragam batik biru kuning dan para guru berfoto bersama di lapangan luar ruangan berpagar hijau yang dikelilingi pepohonan',
   },
   {
+    id: 'kelas-ceria-belajar',
+    src: imgKelasCeria,
+    width: 3119,
+    height: 4160,
+    layout: 'portrait',
+    caption: 'Suasana belajar dan mewarnai di ruang kelas ceria bersama ibu guru.',
+    alt: 'Anak-anak duduk berkelompok di meja merah dalam ruang kelas kuning cerah yang dihiasi papan kehadiran dan alat peraga edukatif',
+  },
+  {
+    id: 'belajar-sholat-bersama',
+    src: imgBelajarSholat,
+    width: 1152,
+    height: 864,
+    layout: 'landscape',
+    caption: 'Kegiatan belajar sholat dan pembiasaan ibadah bersama di dalam kelas.',
+    alt: 'Anak-anak mengenakan mukena dan peci duduk berbaris rapi di atas sajadah di ruang kelas saat kegiatan pembiasaan ibadah',
+  },
+  {
+    id: 'menggambar-pensil-warna',
+    src: imgBelajarMenggambar,
+    width: 1200,
+    height: 1600,
+    layout: 'portrait',
+    caption: 'Anak-anak fokus menggambar dan mewarnai bersama di meja kelompok.',
+    alt: 'Lima anak berseragam kuning hijau duduk mengelilingi meja merah sambil menggambar menggunakan pensil warna di dekat rak balok kayu',
+  },
+  {
+    id: 'mewarnai-krayon-bersama',
+    src: imgMewarnaiKrayon,
+    width: 1200,
+    height: 1600,
+    layout: 'portrait',
+    caption: 'Kegiatan mewarnai bersama menggunakan krayon dengan seragam olahraga merah.',
+    alt: 'Puluhan anak berseragam olahraga merah duduk bersama di atas alas oranye sambil mewarnai gambar memakai krayon di papan alas',
+  },
+  {
+    id: 'kegiatan-menggambar-luar-kelas',
+    src: imgLuarKelas,
+    width: 1200,
+    height: 1600,
+    layout: 'portrait',
+    caption: 'Suasana belajar menggambar di luar ruangan pada halaman bermain yang teduh.',
+    alt: 'Anak-anak berseragam kuning hijau duduk melingkar di halaman luar ruangan berpagar hijau sambil menggambar memakai papan alas',
+  },
+  {
     id: 'belajar-di-kelas',
     src: imgBelajarKelas,
     width: 1200,
     height: 1600,
     layout: 'portrait',
-    caption: 'Suasana belajar dan menulis di meja kelompok dengan rak balok mainan kayu.',
+    caption: 'Suasana menulis di meja kelompok dengan rak balok mainan kayu.',
     alt: 'Anak-anak duduk mengelilingi meja merah di ruang kelas sambil berlatih menulis di buku kotak dengan rak balok kayu dan alat warna di belakangnya',
   },
   {

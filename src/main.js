@@ -107,7 +107,6 @@ function initActivities() {
         </div>
         <div class="activity-featured-body">
           <div class="activity-tags">
-            <span class="tag-example">Contoh kegiatan</span>
             <span class="tag-category">${featuredItem.categoryLabel}</span>
           </div>
           <h3>${featuredItem.title}</h3>
@@ -123,16 +122,29 @@ function initActivities() {
       otherItems.forEach((item) => {
         const card = document.createElement('article');
         card.className = 'activity-item';
+        const mediaMarkup = item.image
+          ? `
+            <div class="activity-item-media">
+              <img
+                src="${item.image.src}"
+                alt="${item.image.alt}"
+                width="${item.image.width}"
+                height="${item.image.height}"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          `
+          : '';
         card.innerHTML = `
-          <div class="activity-tags">
-            <span class="tag-example">Contoh kegiatan</span>
-            <span class="tag-category">${item.categoryLabel}</span>
-          </div>
-          <div class="activity-item-head">
-            <span class="activity-icon">${getActivityIconSvg(item.iconType)}</span>
+          ${mediaMarkup}
+          <div class="activity-item-content">
+            <div class="activity-tags">
+              <span class="tag-category">${item.categoryLabel}</span>
+            </div>
             <h3>${item.title}</h3>
+            <p>${item.summary}</p>
           </div>
-          <p>${item.summary}</p>
         `;
         listEl.appendChild(card);
       });
@@ -140,7 +152,7 @@ function initActivities() {
     }
 
     if (liveRegion) {
-      liveRegion.textContent = `Menampilkan ${filtered.length} contoh kegiatan.`;
+      liveRegion.textContent = `Menampilkan ${filtered.length} kegiatan.`;
     }
   }
 

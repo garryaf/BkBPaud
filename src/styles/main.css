@@ -770,27 +770,28 @@ p {
   background-color: var(--bg-surface);
   border: 2px solid var(--border-warm);
   border-radius: 20px;
-  padding: 20px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  box-shadow: var(--shadow-card);
 }
 
-.activity-item-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.activity-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+.activity-item-media {
   background-color: var(--bg-sand);
-  border: 2px solid var(--border-warm);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
+}
+
+.activity-item-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.activity-item-content {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .activity-item h3 {
@@ -810,7 +811,7 @@ p {
 }
 
 /* ===========================
-   4B. INSTAGRAM PROFILE EMBED (#instagram)
+   4B. INSTAGRAM INDIVIDUAL POSTS (#instagram)
    =========================== */
 .instagram-section {
   background-color: var(--bg-sand);
@@ -818,11 +819,26 @@ p {
   padding-block: clamp(44px, 7vw, 84px);
 }
 
+.instagram-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
 .instagram-header {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 24px;
+  flex: 1 1 320px;
+}
+
+.instagram-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .instagram-embed-card {
@@ -846,28 +862,6 @@ p {
   height: clamp(460px, 78vw, 680px);
   border: 0;
   display: block;
-}
-
-.instagram-embed-bar {
-  background-color: var(--bg-cream);
-  border-top: 2px solid var(--border-warm);
-  padding: 14px 18px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.instagram-handle-note {
-  font-size: 0.95rem;
-  color: var(--ink-secondary);
-}
-
-.instagram-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
 }
 
 /* ===========================
@@ -1580,12 +1574,20 @@ p {
   .youtube-shorts-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .instagram-posts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 860px) {
   .guide-body-grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     align-items: center;
+  }
+
+  .instagram-posts-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .youtube-shorts-grid {
