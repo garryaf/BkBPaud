@@ -6,8 +6,6 @@ import {
   YOUTUBE_SHORTS,
 } from './data/schoolContent.js';
 
-const GUIDE_SEEN_KEY = 'bkbpaud_anggrek06_guide_seen';
-
 function initMobileMenu() {
   const toggleBtn = document.getElementById('menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
@@ -557,12 +555,6 @@ function initPaudGuidePopup() {
       dialog.setAttribute('open', '');
     }
 
-    try {
-      sessionStorage.setItem(GUIDE_SEEN_KEY, '1');
-    } catch {
-      // Abaikan bila sessionStorage tidak tersedia
-    }
-
     await ensureToyWorldReady();
     window.requestAnimationFrame(() => {
       toyController?.resize?.();
@@ -632,19 +624,10 @@ function initPaudGuidePopup() {
     closeGuide();
   });
 
-  // Tampilkan popup pemandu 3D otomatis sekali pada kunjungan pertama sesi ini
-  let alreadySeen = false;
-  try {
-    alreadySeen = sessionStorage.getItem(GUIDE_SEEN_KEY) === '1';
-  } catch {
-    alreadySeen = false;
-  }
-
-  if (!alreadySeen) {
-    window.setTimeout(() => {
-      openGuide(openBtnHero, 0);
-    }, 350);
-  }
+  // Tampilkan popup pemandu 3D setiap kali halaman dibuka atau di-reload
+  window.setTimeout(() => {
+    openGuide(openBtnHero, 0);
+  }, 250);
 }
 
 initMobileMenu();
