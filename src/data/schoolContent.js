@@ -73,9 +73,10 @@ export const SCHOOL_INFO = {
     },
     {
       label: 'Informasi Biaya',
-      value: '[Belum diisi pihak sekolah]',
-      isPlaceholder: true,
-      note: 'Silakan hubungi kontak 0812-8087-006 atau isi keterangan resmi apabila sudah tersedia.',
+      value: 'Tanya via WhatsApp (0812-8087-006)',
+      href: 'https://wa.me/628128087006?text=Halo%20BKB%20PAUD%20Anggrek%2006%2C%20saya%20ingin%20bertanya%20mengenai%20informasi%20biaya%20dan%20pendaftaran.',
+      isPlaceholder: false,
+      note: 'Rincian biaya pendaftaran dan kegiatan dapat ditanyakan langsung melalui WhatsApp resmi sekolah.',
     },
   ],
 };
