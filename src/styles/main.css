@@ -217,19 +217,20 @@ p {
 .nav-desktop {
   display: none;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
 }
 
 .nav-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 8px 14px;
+  padding: 8px clamp(8px, 0.9vw, 12px);
   border-radius: 12px;
   text-decoration: none;
   color: var(--ink-primary);
   font-weight: 700;
-  font-size: 0.975rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
   transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
@@ -953,6 +954,56 @@ p {
   min-height: 44px;
   font-weight: 800;
   font-size: 0.9rem;
+  color: var(--color-green-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ===========================
+   4D. TIKTOK OFFICIAL EMBED (#tiktok)
+   =========================== */
+.tiktok-section {
+  background-color: var(--color-green-soft);
+  border-top: 2px solid var(--border-warm);
+  padding-block: clamp(44px, 7vw, 84px);
+}
+
+.tiktok-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.tiktok-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tiktok-embed-card {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-warm);
+  border-radius: var(--radius-card);
+  padding: clamp(14px, 2.5vw, 24px);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.tiktok-embed-card .tiktok-embed {
+  width: 100%;
+  margin: 0 auto !important;
+}
+
+.tiktok-embed-card .tiktok-embed section a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
   color: var(--color-green-dark);
   text-decoration: underline;
   text-underline-offset: 3px;

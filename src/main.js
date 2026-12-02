@@ -366,7 +366,23 @@ function initContactAndAnimatedMap() {
         entry.isPlaceholder ? 'info-value info-value--placeholder' : 'info-value'
       }">${entry.value}</span>`;
 
-      if (entry.href && entry.telHref) {
+      if (Array.isArray(entry.links) && entry.links.length > 0) {
+        const itemsHtml = entry.links
+          .map(
+            (link) => `
+              <a
+                class="info-link${link.pill ? ' info-link--wa' : ''}"
+                href="${link.href}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                ${link.label}
+              </a>
+            `
+          )
+          .join('');
+        valueMarkup = `<div class="info-link-group">${itemsHtml}</div>`;
+      } else if (entry.href && entry.telHref) {
         valueMarkup = `
           <div class="info-link-group">
             <a class="info-link" href="${entry.telHref}">${entry.value}</a>

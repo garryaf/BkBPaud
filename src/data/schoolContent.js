@@ -33,6 +33,8 @@ export const SCHOOL_INFO = {
   youtubeHandle: '@bkbpaudanggrek06sukapura26',
   youtubeChannelUrl: 'https://www.youtube.com/@bkbpaudanggrek06sukapura26',
   youtubeShortsUrl: 'https://www.youtube.com/@bkbpaudanggrek06sukapura26/shorts',
+  tiktokHandle: '@bkb.paud.anggrek',
+  tiktokProfileUrl: 'https://www.tiktok.com/@bkb.paud.anggrek',
   contactItems: [
     {
       label: 'Alamat Lengkap',
@@ -63,13 +65,25 @@ export const SCHOOL_INFO = {
       note: 'Hubungi via WhatsApp atau telepon untuk pertanyaan seputar kegiatan dan pendaftaran.',
     },
     {
-      label: 'Instagram & YouTube Resmi',
-      value: '@bkbpaud_anggrek06sukapura',
-      href: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/',
-      secondLabel: 'YouTube Shorts',
-      secondHref: 'https://www.youtube.com/@bkbpaudanggrek06sukapura26/shorts',
+      label: 'Media Sosial Resmi',
+      links: [
+        {
+          label: 'Instagram (@bkbpaud_anggrek06sukapura)',
+          href: 'https://www.instagram.com/bkbpaud_anggrek06sukapura/',
+        },
+        {
+          label: 'YouTube Shorts',
+          href: 'https://www.youtube.com/@bkbpaudanggrek06sukapura26/shorts',
+          pill: true,
+        },
+        {
+          label: 'TikTok (@bkb.paud.anggrek)',
+          href: 'https://www.tiktok.com/@bkb.paud.anggrek',
+          pill: true,
+        },
+      ],
       isPlaceholder: false,
-      note: 'Ikuti dokumentasi foto dan video kegiatan anak di Instagram dan YouTube resmi sekolah.',
+      note: 'Ikuti dokumentasi foto dan video kegiatan anak di Instagram, YouTube, dan TikTok resmi sekolah.',
     },
     {
       label: 'Informasi Biaya',
@@ -124,7 +138,7 @@ export const PAUD_GUIDE_STEPS = [
     stepTitle: 'Pendaftaran Mudah & Terbuka untuk Orang Tua',
     toyTarget: 'all',
     body:
-      'Orang tua dapat melihat dokumentasi kegiatan kami lewat Instagram, YouTube Shorts, dan galeri foto di halaman ini, lalu langsung mengisi formulir pendaftaran online atau menghubungi WhatsApp 0812-8087-006.',
+      'Orang tua dapat melihat dokumentasi kegiatan kami lewat Instagram, YouTube Shorts, TikTok, dan galeri foto di halaman ini, lalu langsung mengisi formulir pendaftaran online atau menghubungi WhatsApp 0812-8087-006.',
     highlight: 'Klik Mulai Jelajahi Halaman untuk melihat formulir pendaftaran, video, dan peta lokasi.',
   },
 ];
