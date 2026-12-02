@@ -51,3 +51,12 @@ npx vercel
 # Untuk deploy ke production:
 npx vercel --prod
 ```
+
+## SEO, AI Search, dan Google Search Console
+- `vite.config.js` otomatis mengisi canonical URL, Open Graph, JSON-LD `Preschool`, `robots.txt`, `sitemap.xml`, dan `llms.txt` menggunakan domain produksi Vercel (`VERCEL_PROJECT_PRODUCTION_URL`).
+- Untuk verifikasi **Google Search Console** via tag HTML tanpa mengubah kode:
+  1. Buka [Google Search Console](https://search.google.com/search-console) dan tambahkan properti **URL prefix** dengan URL Vercel aktif Anda.
+  2. Pilih metode **Tag HTML**, salin nilai `content="..."`.
+  3. Di Vercel (**Settings > Environment Variables**), tambahkan variabel opsional `GOOGLE_SITE_VERIFICATION` berisi kode tersebut lalu redeploy.
+  4. Klik **Verify** di Google Search Console, kemudian buka menu **Sitemaps** dan kirim `sitemap.xml`.
+
